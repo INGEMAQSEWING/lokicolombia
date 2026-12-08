@@ -855,6 +855,24 @@
     .panel .m-lista button { min-height: 48px; text-align: left; padding: 0 14px; border-radius: 12px; font: 600 1rem var(--cuerpo); cursor: pointer; }
   }
   @media (prefers-reduced-motion: reduce) { .cl-slides, .cl-card, .cl-cat, .cl-foto img { transition: none; } #clDetalle[open] { animation: none; } }
+  /* ---- 1.22 globito «Búsqueda inteligente» sobre el buscador (pedido 2026-12-08) ---- */
+  .globo-busca { position: fixed; z-index: 31; max-width: 270px; padding: 12px 34px 12px 14px; border-radius: 14px;
+    background: #16171b; color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.35); font: 500 .9rem/1.35 Barlow, sans-serif;
+    cursor: pointer; opacity: 0; transform: translateY(6px); transition: opacity .25s ease, transform .25s ease; }
+  .globo-busca.ver { opacity: 1; transform: none; }
+  .globo-busca b { display: block; font-weight: 800; font-size: .95rem; margin-bottom: 3px; color: #ffd76a; }
+  .globo-busca::after { content: ""; position: absolute; width: 12px; height: 12px; background: #16171b; transform: rotate(45deg);
+    right: var(--flecha, 40px); bottom: -6px; }
+  .globo-busca.arriba::after { bottom: auto; top: -6px; }
+  .globo-busca .gb-x { position: absolute; top: 4px; right: 4px; width: 30px; height: 30px; border: 0; border-radius: 8px;
+    background: transparent; color: #c9cbd1; font-size: 1rem; cursor: pointer; }
+  .globo-busca .gb-x:hover, .globo-busca .gb-x:focus-visible { background: rgba(255,255,255,.12); color: #fff; outline: none; }
+  body.clasica:not(.oscuro) .globo-busca, body.clasica:not(.oscuro) .globo-busca::after { background: #e0472f; }
+  body.clasica:not(.oscuro) .globo-busca b { color: #fff; }
+  body.clasica:not(.oscuro) .globo-busca .gb-x { color: #fff; }
+  @media (prefers-reduced-motion: reduce) { .globo-busca { transition: none; } }
+  html body .flotante .busca input#buscar { width: 250px; }
+  .cl-como { display: block; font: 700 .78rem/1.25 Barlow, sans-serif; color: #e0472f; margin-top: 2px; }
 </style>
 
 <canvas id="tienda" aria-label="Tienda de tenis de mesa en 3D a escala real, con estantes de gomas, maderas, raquetas y pegantes"></canvas>
@@ -891,12 +909,12 @@
   <button type="button" id="tema" title="Cambiar entre fondo oscuro y claro">Claro</button>
 </div>
 <div class="flotante cristal" role="search">
-  <label class="busca"><span class="sr" hidden>Buscar</span><input id="buscar" type="search" placeholder="Busca tu equivalente" autocomplete="off" aria-label="Busca un producto o tu equivalente de otra marca"></label>
+  <label class="busca"><span class="sr" hidden>Buscar</span><input id="buscar" type="search" placeholder="Escribe tu goma o madera…" autocomplete="off" aria-label="Busca un producto o tu equivalente de otra marca"></label>
   <button type="button" class="comp-btn" id="compBtn" aria-expanded="false" title="Compara tu madera o goma actual con la Loki más parecida">Comparar</button>
   <button type="button" class="ayuda-btn" id="ayudaBtn" aria-expanded="false">Ayúdame a elegir</button>
 </div>
 <div class="aviso-vista cristal" id="avisoVista" role="status" hidden>La vista clásica (tienda normal con fotos y cuadrícula) está en construcción. Muy pronto podrás elegirla aquí.</div>
-<span class="version">Web 1.21 · más pedidas</span>
+<span class="version">Web 1.22 · búsqueda inteligente</span>
 <div class="cargando" id="cargando">Abriendo la tienda…</div>
 <main id="clasica" aria-label="Vista clásica de la tienda"></main>
 <dialog id="clDetalle" aria-label="Ficha del producto"></dialog>
@@ -962,7 +980,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   const PRODUCTOS = [...GOMAS, ...MADERAS, ...RAQUETAS, ...PEGANTES, ...CATALOGO].filter((p) => p.id !== 'goma-rxton9-ljk');
 
   // 1.18: precios SOLO para distribuidores (cifrados). Público: listado + cotizar.
-  const PRIV = {"n": 250000, "d": [{"s": "l+WQiKejSbtqw4pOGEExrA==", "i": "K+URWimYrdHTiW10", "c": "HR5znI2iVjcOQMRM+Fiy+wyHUmfZGAdsFyq5oHdf0BLPqNnXEZhT1nH3EtrRenGHuchWHcsV0RXBMlaTswBLxGSEOWHo67ScuTIa4zJ55J27JtAn9JItZvn2"}], "i": "PoAWHSYUU1kVDoHk", "c": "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"};
+  const PRIV = {"n": 250000, "d": [{"s": "q/UuUt7JDepV1+nRXvxOiw==", "i": "9kw+6k380U/HTqoq", "c": "C0V+JvfinFMaZDf89IRhcmxUuzgLIAEAbCKxoZt670ougudaXr0bAnwx3X6oLFCrAwCeduPBPknaoxwFJN6pXylVWo601DQR5YzpqJu/lPbNuS27CWupiTzB"}], "i": "RTDET59L49Y/usVM", "c": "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"};
   const RANGO = {"goma-rxton1": 1, "goma-rxton1-pro": 3, "goma-rxton1-train": 1, "goma-rxton3-pink": 3, "goma-rxton3-blue": 3, "goma-kirin-k1": 4, "goma-kirin-lp": 9, "goma-kirin-mp": 9, "goma-kirin-sp": 9, "goma-telson100": 12, "goma-telson-speed": 12, "goma-telson-germany": 12, "goma-rxton9-ljk": 15, "goma-rxton9-player": 16, "goma-rxton3": 5, "goma-rxton3-pro": 6, "goma-rxton5": 5, "goma-rxton5-neo": 9, "goma-rxton5-pro": 9, "goma-rxton7": 12, "goma-rxton9": 13, "goma-kirin-k3": 7, "goma-kirin-k5": 8, "goma-arthur-asia": 12, "goma-arthur-europe": 12, "goma-arthur-diamond": 12, "madera-kirin-k1": 1, "madera-kirin-k1-carbon": 7, "madera-rxton1-carbon": 3, "madera-rxton9-pro": 14, "raqueta-r2star": 11, "pegante-booster": 10, "c-016": 8, "c-037": 14, "c-053": 18, "c-078": 13, "c-r9cn": 17, "c-110": 11, "c-111": 0, "c-112": 2}, RANGO_100K = 12;
   const normCodigo = (c) => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   const deB64 = (t) => Uint8Array.from(atob(t), (ch) => ch.charCodeAt(0));
@@ -1942,7 +1960,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
       el.append(h, sub, ul);
       if (eqs.length) { el.append(crear('h4', 'eq-h', 'Tu equivalente en Loki')); el.append(listaEquiv(eqs, q)); } if (q && !res.length && !eqs.length) el.append(crear('p', 'vacio', `No encontré «${q}». Prueba con otra palabra o solo con la marca (Butterfly, DHS, Tibhar, Yasaka…).`));
       if (window.innerWidth <= 760) {
-        const inp = document.createElement('input'); inp.type = 'search'; inp.value = q; inp.placeholder = 'Busca tu equivalente'; inp.setAttribute('aria-label', 'Buscar producto');
+        const inp = document.createElement('input'); inp.type = 'search'; inp.value = q; inp.placeholder = 'Escribe tu goma o madera de otra marca…'; inp.setAttribute('aria-label', 'Buscar producto');
         inp.className = 'busca-movil'; Object.assign(inp.style, { width: '100%', minHeight: '44px', borderRadius: '12px', border: '1px solid rgba(255,255,255,.2)', background: 'rgba(255,255,255,.08)', color: 'inherit', padding: '0 12px', margin: '0 0 10px', font: '500 1rem Barlow, sans-serif' });
         inp.addEventListener('input', () => { abierto = null; abrirPanel('buscar', document.querySelector('[data-dock="buscar"]'), pintarBusqueda(inp.value)); const n = panel.querySelector('input'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); });
         el.insertBefore(inp, sub);
@@ -2550,8 +2568,14 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   }
   const ordMadera = (a, b) => (idx(GRUPOS_M, grupoMadera(a)) - idx(GRUPOS_M, grupoMadera(b))) || (idx(SUBS_M, subMadera(a)) - idx(SUBS_M, subMadera(b))) || ordenModelo(a, b);
   // Por categoría: cómo se agrupa, el orden de los bloques, el subtítulo dentro del bloque y el orden.
+  const COMO = {   // 1.22: equivalencias famosas (Loki UK) que se muestran en la tarjeta
+    'c-053': 'La de Liang Jingkun', 'c-054': 'La de Liang Jingkun', 'c-055': 'Como Timo Boll ALC',
+    'c-042': 'Como Viscaria · Fan Zhendong ALC', 'c-044': 'Como Super Viscaria · FZD Super ALC', 'c-043': 'Como Harimoto Innerforce ALC',
+    'madera-kirin-k1-carbon': 'Como Timo Boll CAF', 'goma-arthur-europe': 'Como Dignics 05', 'c-r9cn': 'La de Liang Jingkun',
+    'goma-rxton9-player': 'Edición para jugadores',
+  };
   const DESTACADOS = {   // 1.21: lo más pedido, en este orden
-    gomas: ['goma-rxton9', 'goma-rxton9-player', 'goma-rxton9-ljk', 'c-r9cn', 'goma-rxton7', 'c-078', 'goma-arthur-europe'],
+    gomas: ['goma-rxton9-player', 'goma-rxton9', 'c-r9cn', 'goma-rxton7', 'c-078', 'goma-arthur-europe'],
     maderas: ['c-053', 'c-054', 'c-055', 'c-042', 'c-044', 'c-043', 'madera-kirin-k1-carbon'],
   };
   const BLOQUES = {
@@ -3104,7 +3128,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     if (src) { const im = el('img'); im.src = src; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; f.append(im); }
     const [c, t] = estadoDe(p); f.append(el('span', 'cl-estado ' + c, t));
     if (MADERA3D[p.id]) f.append(el('span', 'cl-3d', '3D'));
-    const info = el('span', 'cl-info'); info.append(el('span', 'cl-tipo', p.tipo), el('span', 'cl-nombre', p.nombre), el('span', 'cl-precio', pesos(p.precio, p)));
+    const info = el('span', 'cl-info'); info.append(el('span', 'cl-tipo', p.tipo), el('span', 'cl-nombre', p.nombre)); if (COMO[p.id]) info.append(el('span', 'cl-como', COMO[p.id])); info.append(el('span', 'cl-precio', pesos(p.precio, p)));
     b.append(f, info); b.setAttribute('aria-label', `${p.nombre}, ${pesos(p.precio, p)}, ${t}`);
     return b;
   }
@@ -3418,4 +3442,45 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   }
   requestAnimationFrame(cuadro);
 }
+</script>
+<script>
+// ---- 1.22 globito «Búsqueda inteligente» (pedido 2026-12-08): explica en una frase que el buscador
+// da la goma o madera Loki equivalente a la de otra marca. PC: encima de la caja de búsqueda.
+// Celular: debajo de la lupa 🔍. Se va con ✕, al usar el buscador o al tocar cualquier otra cosa.
+(() => {
+  const CLAVE = 'tienda-globo-busca';
+  try { if (localStorage.getItem(CLAVE) === 'visto') return; } catch (e) { /* sin almacenamiento */ }
+  const g = document.createElement('div');
+  g.className = 'globo-busca'; g.setAttribute('role', 'note'); g.hidden = true;
+  g.innerHTML = '<b>✨ Búsqueda inteligente</b>¿Juegas con otra marca? Escribe tu goma o madera y te damos su equivalente Loki.'
+    + '<button type="button" class="gb-x" aria-label="Cerrar aviso">✕</button>';
+  document.body.append(g);
+  const celular = () => window.innerWidth <= 760;
+  const destino = () => celular() ? document.querySelector('.m-lupa') : document.getElementById('buscar');
+  let vivo = true;
+  const ubicar = () => {
+    const d = destino(); if (!d || !vivo) return;
+    const r = d.getBoundingClientRect();
+    if (!r.width) { g.hidden = true; return; }
+    g.hidden = false;
+    const ancho = g.offsetWidth, margen = 8;
+    let x = Math.min(window.innerWidth - ancho - margen, Math.max(margen, r.left + r.width / 2 - ancho / 2));
+    if (celular()) { g.classList.add('arriba'); g.style.top = (r.bottom + 10) + 'px'; g.style.bottom = 'auto'; x = window.innerWidth - ancho - margen; }
+    else { g.classList.remove('arriba'); g.style.top = 'auto'; g.style.bottom = (window.innerHeight - r.top + 12) + 'px'; }
+    g.style.left = x + 'px';
+    g.style.setProperty('--flecha', Math.max(14, Math.min(ancho - 26, x + ancho - (r.left + r.width / 2) - 6)) + 'px');
+  };
+  const cerrar = (recordar) => {
+    if (!vivo) return; vivo = false; g.classList.remove('ver');
+    setTimeout(() => g.remove(), 300);
+    if (recordar) try { localStorage.setItem(CLAVE, 'visto'); } catch (e) { /* sin almacenamiento */ }
+  };
+  g.querySelector('.gb-x').addEventListener('click', (ev) => { ev.stopPropagation(); cerrar(true); });
+  g.addEventListener('click', () => { const d = destino(); cerrar(true); if (d) { d.click(); d.focus(); } });
+  const inp = document.getElementById('buscar');
+  if (inp) inp.addEventListener('focus', () => cerrar(true));
+  document.addEventListener('pointerdown', (ev) => { if (!g.contains(ev.target)) cerrar(false); }, true);
+  window.addEventListener('resize', ubicar);
+  setTimeout(() => { if (!vivo) return; ubicar(); requestAnimationFrame(() => g.classList.add('ver')); }, 1800);
+})();
 </script>
