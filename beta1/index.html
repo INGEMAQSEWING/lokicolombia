@@ -194,6 +194,13 @@
   @media (max-width: 1100px) { body.tomado .pd-barra { opacity: 0; pointer-events: none; } }
   .pd-pvp { display: block; font: 500 .72rem var(--cuerpo); color: #a9a39a; }
   .pd-pr { display: flex; flex-direction: column; align-items: flex-end; }
+
+  /* 1.31: salir con doble toque, enlace dentro de las notas, selector oscuro */
+  .pd-dist { transition: background .15s, border-color .15s; }
+  .pd-dist.pd-salir { background: #8f1d1d; border-color: #ff9a88; }
+  .pd-link { background: none; border: 0; padding: 0; color: #ff9a88; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+  .pd-campo select { width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 10px; font: inherit; background: #23262e; color: #ffffff; border: 1px solid rgba(255,255,255,.22); color-scheme: dark; }
+  .pd-campo select option { background: #23262e; color: #ffffff; }
   /* ---- Navegación: barra del menú flotante, velo, inicio y botones flotantes ---- */
   .nav-barra { position: sticky; top: -1px; z-index: 3; display: flex; align-items: center; gap: 10px; margin: -6px -6px 12px; padding: 8px 6px 10px;
     background: linear-gradient(180deg, rgba(22,24,30,.96), rgba(22,24,30,.88)); border-bottom: 1px solid rgba(255,255,255,.1); border-radius: 12px 12px 0 0; backdrop-filter: blur(12px); }
@@ -787,7 +794,7 @@
   .cl-mas { display: block; margin: 18px auto 0; font: 600 .95rem var(--cuerpo); min-height: 46px; padding: 0 26px; border-radius: 999px; border: 0; background: transparent; color: #16171b; box-shadow: inset 0 0 0 1.5px #16171b; cursor: pointer; }
   .cl-mas:hover { background: #16171b; color: #ffffff; }
   .cl-pie { margin-top: 64px; background: #16171b; color: #cfc9c0; padding: 40px 0 30px; }
-  .cl-pie-in { width: min(1180px, calc(100% - 32px)); margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; }
+  .cl-pie-in { width: min(1180px, calc(100% - 32px)); margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 24px; }
   .cl-pie h3 { font: 700 1.2rem var(--display); text-transform: uppercase; color: #ffffff; margin: 0 0 10px; }
   .cl-pie p { margin: 0 0 16px; line-height: 1.5; max-width: 40ch; }
   .cl-pie .cl-btn { background: #ffffff; color: #16171b; }
@@ -981,7 +988,7 @@
   <button type="button" class="ayuda-btn" id="ayudaBtn" aria-expanded="false">Ayúdame a elegir</button>
 </div>
 <div class="aviso-vista cristal" id="avisoVista" role="status" hidden>La vista clásica (tienda normal con fotos y cuadrícula) está en construcción. Muy pronto podrás elegirla aquí.</div>
-<span class="version">Web 1.30</span>
+<span class="version">Web 1.31</span>
 <div class="cargando" id="cargando">Abriendo la tienda…</div>
 <main id="clasica" aria-label="Vista clásica de la tienda"></main>
 <dialog id="clDetalle" aria-label="Ficha del producto"></dialog>
@@ -1047,7 +1054,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   const PRODUCTOS = [...GOMAS, ...MADERAS, ...RAQUETAS, ...PEGANTES, ...CATALOGO].filter((p) => p.id !== 'goma-rxton9-ljk');
 
   // 1.18: precios SOLO para distribuidores (cifrados). Público: listado + cotizar.
-  const PRIV = {"n": 250000, "d": [{"s": "yAgzT8t+gIfNyczii+USLg==", "i": "pGt6dhOpuuleLBt6", "c": "pr1q8CsrqX4wwygxLFbS9O2b4n2rdu9DFYnp92PsBlj8heHEfuU84tHX+45RKwdzruoehKcfdXZwcGES9Xmc+zLsSmhB4ADe8JIPU73BusFxOcYhMJeBOOU1"}], "i": "R1XvWAjdFo15nYTf", "c": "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"};
+  const PRIV = {"n": 250000, "d": [{"s": "eXfE1vVq1KC1YH3gWJmUqQ==", "i": "yLo0Eh3aJ1TcpWaH", "c": "l4fjtpHPDcBm1zVGRMsDechq0cw2wLoWkkUnt3TkTKOyaCqqyW1qzkhNFDqSqi5k3uQe3Or76TY8EjUcpo04BT+hwUccZndImSXHDD697STEPxVzMHa981Uj0yybEHnJ5Me4kWvsCUlc298sOECN"}], "i": "h/dQTEGgJoajnb+6", "c": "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"};
   const RANGO = {"goma-rxton1": 1, "goma-rxton1-pro": 3, "goma-rxton1-train": 1, "goma-rxton3-pink": 3, "goma-rxton3-blue": 3, "goma-kirin-k1": 4, "goma-kirin-lp": 9, "goma-kirin-mp": 9, "goma-kirin-sp": 9, "goma-telson100": 12, "goma-telson-speed": 12, "goma-telson-germany": 12, "goma-rxton9-ljk": 15, "goma-rxton9-player": 16, "goma-rxton3": 5, "goma-rxton3-pro": 6, "goma-rxton5": 5, "goma-rxton5-neo": 9, "goma-rxton5-pro": 9, "goma-rxton7": 12, "goma-rxton9": 13, "goma-kirin-k3": 7, "goma-kirin-k5": 8, "goma-arthur-asia": 12, "goma-arthur-europe": 12, "goma-arthur-diamond": 12, "madera-kirin-k1": 1, "madera-kirin-k1-carbon": 7, "madera-rxton1-carbon": 3, "madera-rxton9-pro": 14, "raqueta-r2star": 11, "pegante-booster": 10, "c-016": 8, "c-037": 14, "c-053": 18, "c-078": 13, "c-r9cn": 17, "c-110": 11, "c-111": 0, "c-112": 2}, RANGO_100K = 12;
   const normCodigo = (c) => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   const deB64 = (t) => Uint8Array.from(atob(t), (ch) => ch.charCodeAt(0));
@@ -1062,7 +1069,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
         const sobre = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: deB64(e.i) }, kek, deB64(e.c))));
         const k = await crypto.subtle.importKey('raw', deB64(sobre.k), 'AES-GCM', false, ['decrypt']);
         const lista = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: deB64(PRIV.i) }, k, deB64(PRIV.c))));
-        return { i, nombre: String(sobre.n || 'Distribuidor'), precios: lista.p || {}, publico: lista.v || {} };
+        return { i, nombre: String(sobre.n || 'Distribuidor'), rol: sobre.r === 'cliente' ? 'cliente' : 'distribuidor', precios: lista.p || {}, publico: lista.v || {} };
       } catch (err) { /* no es este */ }
     }
     return null;
@@ -1072,7 +1079,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     const g = JSON.parse(localStorage.getItem('loki-dist') || 'null');
     if (g && g.c) { DIST = await probarCodigo(g.c, g.i) || await probarCodigo(g.c); if (!DIST) localStorage.removeItem('loki-dist'); else localStorage.setItem('loki-dist', JSON.stringify({ c: g.c, i: DIST.i })); }
   } catch (err) { DIST = null; }
-  if (DIST) PRODUCTOS.forEach((p) => { const v = DIST.precios[p.id], w = DIST.publico[p.id]; p.precio = Number.isFinite(v) ? v : null; p.pvp = Number.isFinite(w) ? w : null; });
+  // 1.31: el cliente de confianza ve el precio al público; el distribuidor, el suyo (y el público al lado).
+  if (DIST) PRODUCTOS.forEach((p) => { const v = DIST.precios[p.id], w = DIST.publico[p.id]; if (DIST.rol === 'cliente') { p.precio = Number.isFinite(w) ? w : null; p.pvp = null; } else { p.precio = Number.isFinite(v) ? v : null; p.pvp = Number.isFinite(w) ? w : null; } });
   PRODUCTOS.forEach((p) => { if (p.nombre.includes('\u0001')) { const n = (p.codigo.match(/(\d+)\s*star/i) || [])[1] || ''; p.nombre = p.nombre.replace('\u0001', n); } });
   const deCat = (c) => PRODUCTOS.filter((p) => p.cat === c);
   // Gama (de mejor a menor) para gomas, maderas y raquetas. Lo demás conserva el orden anterior.
@@ -1106,7 +1114,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   const ORDEN = (a, b) => (a.cat === b.cat && CON_GAMA.has(a.cat))
     ? (gama(b) - gama(a)) || (modelo(b) - modelo(a)) || a.nombre.localeCompare(b.nombre)
     : (b.hay - a.hay) || (!!a.pronto - !!b.pronto) || ((RANGO[a.id] ?? 1e9) - (RANGO[b.id] ?? 1e9));
-  const pesos = (n, p) => n != null ? '$' + n.toLocaleString('es-CO') + (p && p.pvp ? ' · público $' + p.pvp.toLocaleString('es-CO') : '') : (p && p.pronto ? 'Próximamente' : (DIST ? 'Consultar' : 'Cotizar'));
+  const pesos = (n, p) => n != null ? '$' + n.toLocaleString('es-CO') + (p && p.pvp ? ' · público $' + p.pvp.toLocaleString('es-CO') : '') : (p && p.pronto ? 'Próximamente' : (DIST ? 'Consultar' : 'Precio en consulta'));
   const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Los focos del techo solo se encienden para hornear en Blender (en la web ya vienen pintados en la luz horneada).
   const PARA_BLENDER = location.pathname.includes('exportar');
@@ -2974,8 +2982,10 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   let lista = [];
   try { lista = (JSON.parse(localStorage.getItem('loki-pedido') || '[]') || []).filter((x) => x && prodPorId(x.id) && x.n > 0); } catch (e) { lista = []; }
   const guardarLista = () => { try { localStorage.setItem('loki-pedido', JSON.stringify(lista)); } catch (e) { /* sin almacenamiento */ } pintarBoton(); };
-  const esDist = () => !!DIST;
-  const nombreLista = () => esDist() ? 'Orden de compra' : 'Cotización';
+  // 1.31: «Mi consulta» (cliente, atención personal) / «Orden de compra» (distribuidor). Cliente de confianza con código = ve precio al público.
+  const esDist = () => !!DIST && DIST.rol !== 'cliente';
+  const conPrecio = () => !!DIST;
+  const nombreLista = () => esDist() ? 'Orden de compra' : 'Mi consulta';
 
   function agregar(p, n = 1) {
     const x = lista.find((y) => y.id === p.id);
@@ -2983,7 +2993,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     guardarLista(); avisar(`${p.nombre} agregado a tu ${nombreLista().toLowerCase()}`);
   }
   function botonPedir(p) {
-    const b = hz('button', 'pd-agregar', esDist() ? '＋ Agregar a la orden de compra' : '＋ Agregar a cotización');
+    const b = hz('button', 'pd-agregar', esDist() ? '＋ Agregar a la orden de compra' : '＋ Agregar a mi consulta');
     b.type = 'button'; b.addEventListener('click', (e) => { e.stopPropagation(); agregar(p); });
     return b;
   }
@@ -3001,11 +3011,18 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   barra.append(btnLista, btnDist, btnCat); document.body.append(barra);
   function pintarBoton() {
     const n = lista.reduce((a, x) => a + x.n, 0);
-    btnLista.textContent = `${esDist() ? '📋 Orden de compra' : '🧾 Cotización'}${n ? ' (' + n + ')' : ''}`;
-    btnDist.textContent = esDist() ? `Distribuidor: ${DIST.nombre} · Salir` : 'Soy distribuidor';
+    btnLista.textContent = `${esDist() ? '📋 Orden de compra' : '🧾 Mi consulta'}${n ? ' (' + n + ')' : ''}`;
+    btnDist.textContent = DIST ? (salirPend ? '¿Salir? Toca otra vez' : `👤 ${DIST.nombre} · Salir`) : '👤 Acceso distribuidores';
+    btnDist.classList.toggle('pd-salir', !!salirPend);
   }
   btnLista.addEventListener('click', () => abrirLista());
-  btnDist.addEventListener('click', () => { if (esDist()) salirDist(); else abrirAcceso(); });
+  // Salir pide un segundo toque (un toque por error no te saca).
+  let salirPend = 0;
+  btnDist.addEventListener('click', () => {
+    if (!DIST) { abrirAcceso(); return; }
+    if (salirPend) { salirDist(); return; }
+    salirPend = setTimeout(() => { salirPend = 0; pintarBoton(); }, 3500); pintarBoton();
+  });
 
   // ---------- Ventana de la lista (cotización u orden de compra) ----------
   const dlgP = hz('dialog', 'pd-dlg'); dlgP.setAttribute('aria-label', 'Tu lista'); document.body.append(dlgP);
@@ -3024,12 +3041,13 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     dlgP.append(cab);
     dlgP.append(hz('p', 'pd-sub', esDist()
       ? `Precios de distribuidor para ${DIST.nombre}. La orden llega a nuestro correo y te confirmamos disponibilidad y entrega.`
-      : 'Arma tu lista y envíala: te respondemos con el precio y la disponibilidad.'));
+      : conPrecio() ? `Precios al público para ${DIST.nombre}. Envíanos tu lista y te confirmamos disponibilidad y entrega.`
+      : 'Arma tu lista y envíanosla: te atendemos personalmente con el precio y la disponibilidad.'));
     const cuerpo = hz('div', 'pd-lista'); dlgP.append(cuerpo);
     const tot = hz('p', 'pd-total');
     function pintar() {
       cuerpo.textContent = '';
-      if (!lista.length) { cuerpo.append(hz('p', 'pd-vacia', 'Tu lista está vacía. Toca un producto y usa «Agregar».')); tot.textContent = ''; return; }
+      if (!lista.length) { cuerpo.append(hz('p', 'pd-vacia', 'Aún no agregas productos. Toca un producto y usa «Agregar a mi consulta».')); tot.textContent = ''; return; }
       let total = 0, completo = true;
       lista.forEach((it) => {
         const p = prodPorId(it.id); const f = hz('div', 'pd-fila');
@@ -3044,15 +3062,15 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
         num.addEventListener('change', () => { const v = Math.round(+num.value); it.n = Number.isFinite(v) && v >= 1 ? Math.min(999, v) : 1; guardarLista(); pintar(); });
         cant.append(menos, num, mas);
         const pr = hz('span', 'pd-pr');
-        if (esDist()) {
-          if (p.precio != null) { const sub = p.precio * it.n; total += sub; pr.textContent = pesos(sub); pr.title = pesos(+p.precio) + ' c/u'; pr.append(hz('small', 'pd-pvp', 'dealer ' + pesos(+p.precio) + ' c/u' + (p.pvp ? ' · público ' + pesos(p.pvp) : ''))); }
+        if (conPrecio()) {
+          if (p.precio != null) { const sub = p.precio * it.n; total += sub; pr.textContent = pesos(sub); pr.title = pesos(+p.precio) + ' c/u'; pr.append(hz('small', 'pd-pvp', (esDist() ? 'dealer ' : '') + pesos(+p.precio) + ' c/u' + (p.pvp ? ' · público ' + pesos(p.pvp) : ''))); }
           else { completo = false; pr.textContent = 'Consultar'; }
         }
         const q = hz('button', 'pd-quitar', 'Quitar'); q.type = 'button';
         q.addEventListener('click', () => { lista = lista.filter((y) => y !== it); guardarLista(); pintar(); });
         f.append(img, tx, cant, pr, q); cuerpo.append(f);
       });
-      tot.textContent = esDist() ? `Total: ${pesos(total)}${completo ? '' : ' + productos por consultar'}` : '';
+      tot.textContent = conPrecio() ? `Total: ${pesos(total)}${completo ? '' : ' + productos por consultar'}` : '';
     }
     pintar(); dlgP.append(tot);
     const form = hz('form', 'pd-form'); form.noValidate = true;
@@ -3062,7 +3080,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     form.append(campo('pd-notas', 'Notas', 'area', esDist() ? 'Fechas, forma de pago, colores…' : 'Color, espesor, preguntas…'));
     const err = hz('p', 'pd-error'); err.setAttribute('role', 'alert');
     const acc = hz('div', 'pd-acciones');
-    const enviar = hz('button', 'pd-enviar', esDist() ? 'Enviar orden de compra' : 'Enviar solicitud de cotización'); enviar.type = 'submit';
+    const enviar = hz('button', 'pd-enviar', esDist() ? 'Enviar orden de compra' : 'Enviar mi consulta'); enviar.type = 'submit';
     const copiar = hz('button', 'pd-copiar', 'Copiar texto'); copiar.type = 'button';
     acc.append(enviar, copiar); form.append(err, acc);
     form.append(hz('p', 'pd-nota', `Se abre tu correo con el mensaje listo para ${CORREO_PEDIDOS}. Si no se abre, usa «Copiar texto» y pégalo en un correo o WhatsApp.`));
@@ -3080,7 +3098,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
       const num = `OC-${d.getFullYear()}${f2(d.getMonth() + 1)}${f2(d.getDate())}-${f2(d.getHours())}${f2(d.getMinutes())}`;
       const L = [];
       if (esDist()) { L.push(`ORDEN DE COMPRA / PURCHASE ORDER  N.º ${num}`, `Distribuidor: ${DIST.nombre}`); if (valor('pd-empresa')) L.push(`Empresa / NIT: ${valor('pd-empresa')}`); }
-      else L.push('SOLICITUD DE COTIZACIÓN — Tienda Loki');
+      else { L.push('CONSULTA DE PRECIOS — Tienda Loki'); if (conPrecio()) L.push(`Cliente con código: ${DIST.nombre}`); }
       L.push(`Fecha: ${d.toLocaleDateString('es-CO')} ${f2(d.getHours())}:${f2(d.getMinutes())}`, `${esDist() ? 'Contacto' : 'Nombre'}: ${valor('pd-nombre')}`, `Teléfono: ${valor('pd-tel')}`);
       if (valor('pd-correo')) L.push(`Correo: ${valor('pd-correo')}`);
       if (valor('pd-ciudad')) L.push(`${esDist() ? 'Entrega' : 'Ciudad'}: ${valor('pd-ciudad')}`);
@@ -3088,12 +3106,12 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
       let total = 0, completo = true;
       lista.forEach((it) => {
         const p = prodPorId(it.id); let s = `- ${it.n} x ${p.nombre} (${p.codigo})${p.pronto ? ' [próximamente]' : ''}`;
-        if (esDist()) { if (p.precio != null) { s += ` — dealer ${pesos(+p.precio)} c/u = ${pesos(p.precio * it.n)}${p.pvp ? ` (público ${pesos(p.pvp)})` : ''}`; total += p.precio * it.n; } else { s += ' — precio por consultar'; completo = false; } }
+        if (conPrecio()) { if (p.precio != null) { s += ` — ${esDist() ? 'dealer ' : ''}${pesos(+p.precio)} c/u = ${pesos(p.precio * it.n)}${p.pvp ? ` (público ${pesos(p.pvp)})` : ''}`; total += p.precio * it.n; } else { s += ' — precio por consultar'; completo = false; } }
         L.push(s);
       });
-      if (esDist()) L.push('', `TOTAL: ${pesos(total)}${completo ? '' : ' (más productos por consultar)'}`);
+      if (conPrecio()) L.push('', `TOTAL: ${pesos(total)}${completo ? '' : ' (más productos por consultar)'}`);
       if (valor('pd-notas')) L.push('', 'NOTAS:', valor('pd-notas'));
-      return { asunto: esDist() ? `Orden de compra ${num} — ${DIST.nombre}` : `Solicitud de cotización — ${valor('pd-nombre')}`, cuerpo: L.join('\n') };
+      return { asunto: esDist() ? `Orden de compra ${num} — ${DIST.nombre}` : `Consulta de precios — ${valor('pd-nombre')}`, cuerpo: L.join('\n') };
     }
     form.addEventListener('submit', (e) => {
       e.preventDefault(); const m = revisar(); err.textContent = m; if (m) return;
@@ -3111,29 +3129,88 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   }
 
   // ---------- Acceso de distribuidor ----------
-  const dlgA = hz('dialog', 'pd-dlg pd-acceso'); dlgA.setAttribute('aria-label', 'Acceso de distribuidor'); document.body.append(dlgA);
+  const dlgA = hz('dialog', 'pd-dlg pd-acceso'); dlgA.setAttribute('aria-label', 'Acceso distribuidores'); document.body.append(dlgA);
   dlgA.addEventListener('click', (e) => { if (e.target === dlgA) dlgA.close(); });
   function abrirAcceso() {
     dlgA.textContent = '';
-    const cab = hz('div', 'pd-cab'); cab.append(hz('h2', null, 'Acceso de distribuidor'));
+    const cab = hz('div', 'pd-cab'); cab.append(hz('h2', null, 'Acceso distribuidores'));
     const x = hz('button', 'pd-x', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Cerrar'); x.addEventListener('click', () => dlgA.close()); cab.append(x);
     const f = hz('form', 'pd-form'); f.noValidate = true;
-    const w = hz('label', 'pd-campo'); w.append(hz('span', null, 'Tu código de distribuidor'));
-    const i = hz('input'); i.type = 'text'; i.autocomplete = 'off'; i.spellcheck = false; i.placeholder = 'LOKI-XXXX-XXXX-XXXX'; w.append(i);
+    const w = hz('label', 'pd-campo'); w.append(hz('span', null, 'Tu código de acceso'));
+    const i = hz('input'); i.type = 'text'; i.autocomplete = 'off'; i.spellcheck = false; i.placeholder = 'LOKI-XXXX-XXXX-XXXX'; i.setAttribute('autocapitalize', 'characters'); w.append(i);
     const err = hz('p', 'pd-error'); err.setAttribute('role', 'alert');
     const b = hz('button', 'pd-enviar', 'Entrar'); b.type = 'submit';
-    f.append(w, err, b, hz('p', 'pd-nota', '¿Eres distribuidor y no tienes código? Escríbenos a ' + CORREO_PEDIDOS + '.'));
+    const quiero = hz('button', 'pd-link', 'Quiero ser distribuidor'); quiero.type = 'button'; quiero.addEventListener('click', () => { dlgA.close(); abrirSerDist(); });
+    const nota = hz('p', 'pd-nota', '¿Aún no tienes código? '); nota.append(quiero);
+    f.append(w, err, b, nota);
     f.addEventListener('submit', async (e) => {
       e.preventDefault(); err.textContent = '';
       const cod = normCodigo(i.value); if (cod.length < 8) { err.textContent = 'Escribe el código completo.'; return; }
-      b.disabled = true; b.textContent = 'Revisando…';
+      b.disabled = true; b.textContent = 'Verificando…';
       const r = await probarCodigo(cod);
-      if (!r) { err.textContent = 'Ese código no es válido. Revísalo o escríbenos.'; b.disabled = false; b.textContent = 'Entrar'; return; }
+      if (!r) { err.textContent = 'Código incorrecto. Revísalo o escríbenos.'; b.disabled = false; b.textContent = 'Entrar'; return; }
       try { localStorage.setItem('loki-dist', JSON.stringify({ c: cod, i: r.i })); } catch (e2) { /* nada */ }
       location.reload();
     });
     dlgA.append(cab, f); dlgA.showModal(); i.focus();
   }
+  // ---------- 1.31: «Quiero ser distribuidor» (formulario corto; llega por correo y LOKI lo revisa y confirma) ----------
+  const dlgS = hz('dialog', 'pd-dlg pd-ser'); dlgS.setAttribute('aria-label', 'Quiero ser distribuidor'); document.body.append(dlgS);
+  dlgS.addEventListener('click', (e) => { if (e.target === dlgS) dlgS.close(); });
+  function abrirSerDist() {
+    dlgS.textContent = '';
+    const cab = hz('div', 'pd-cab'); cab.append(hz('h2', null, 'Quiero ser distribuidor'));
+    const x = hz('button', 'pd-x', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Cerrar'); x.addEventListener('click', () => dlgS.close()); cab.append(x);
+    dlgS.append(cab, hz('p', 'pd-sub', 'Déjanos tus datos. Revisamos tu solicitud y te contactamos para confirmarte y entregarte tu acceso.'));
+    const f = hz('form', 'pd-form'); f.noValidate = true;
+    const canal = hz('label', 'pd-campo'); canal.append(hz('span', null, '¿Cómo vendes? *'));
+    const sel = hz('select'); sel.id = 'sd-canal';
+    ['', 'Club o academia', 'Tienda física', 'Tienda en línea', 'Entrenador', 'Otro'].forEach((t) => { const o = hz('option', null, t || 'Elige una opción'); o.value = t; sel.append(o); });
+    canal.append(sel);
+    f.append(campo('sd-nombre', 'Nombre *', 'text', 'Tu nombre'), campo('sd-negocio', 'Club, academia o negocio *', 'text', 'Nombre del club o negocio'),
+      campo('sd-ciudad', 'Ciudad *', 'text'), campo('sd-tel', 'WhatsApp *', 'tel', 'Ej. 300 123 4567'), campo('sd-correo', 'Correo', 'email', 'opcional'),
+      campo('sd-nit', 'NIT o cédula', 'text', 'opcional'), canal, campo('sd-notas', 'Cuéntanos más', 'area', 'Jugadores, productos que te interesan…'));
+    const err = hz('p', 'pd-error'); err.setAttribute('role', 'alert');
+    const acc = hz('div', 'pd-acciones');
+    const enviar = hz('button', 'pd-enviar', 'Enviar solicitud'); enviar.type = 'submit';
+    const copiar = hz('button', 'pd-copiar', 'Copiar texto'); copiar.type = 'button';
+    acc.append(enviar, copiar); f.append(err, acc);
+    f.append(hz('p', 'pd-nota', `Se abre tu correo con el mensaje listo para ${CORREO_PEDIDOS}. Si no se abre, usa «Copiar texto» y pégalo en un correo o WhatsApp.`));
+    dlgS.append(f);
+    const v = (id) => (f.querySelector('#' + id)?.value || '').trim();
+    const revisar = () => {
+      if (v('sd-nombre').length < 2) return 'Escribe tu nombre.';
+      if (v('sd-negocio').length < 2) return 'Escribe el nombre de tu club o negocio.';
+      if (v('sd-ciudad').length < 2) return 'Escribe tu ciudad.';
+      if (v('sd-tel').replace(/\D/g, '').length < 7) return 'Escribe un WhatsApp válido (mínimo 7 números).';
+      const c = v('sd-correo'); if (c && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c)) return 'Revisa el correo (o déjalo vacío).';
+      if (!v('sd-canal')) return 'Elige cómo vendes.';
+      return '';
+    };
+    const texto = () => {
+      const L = ['SOLICITUD PARA SER DISTRIBUIDOR — Tienda Loki', `Fecha: ${new Date().toLocaleString('es-CO')}`, `Nombre: ${v('sd-nombre')}`, `Club / negocio: ${v('sd-negocio')}`,
+        `Ciudad: ${v('sd-ciudad')}`, `WhatsApp: ${v('sd-tel')}`];
+      if (v('sd-correo')) L.push(`Correo: ${v('sd-correo')}`);
+      if (v('sd-nit')) L.push(`NIT / cédula: ${v('sd-nit')}`);
+      L.push(`Cómo vende: ${v('sd-canal')}`);
+      if (v('sd-notas')) L.push('', 'MENSAJE:', v('sd-notas'));
+      return { asunto: `Quiero ser distribuidor — ${v('sd-negocio')} (${v('sd-ciudad')})`, cuerpo: L.join('\n') };
+    };
+    [...f.querySelectorAll('input, select, textarea')].forEach((el) => el.addEventListener('blur', () => { if (err.textContent) err.textContent = revisar(); }));
+    f.addEventListener('submit', (e) => {
+      e.preventDefault(); const m = revisar(); err.textContent = m; if (m) return;
+      const t = texto(); location.href = `mailto:${CORREO_PEDIDOS}?subject=${encodeURIComponent(t.asunto)}&body=${encodeURIComponent(t.cuerpo)}`;
+      avisar('Se abrió tu correo con la solicitud. Solo falta darle Enviar.');
+    });
+    copiar.addEventListener('click', async () => {
+      const m = revisar(); err.textContent = m; if (m) return;
+      const t = texto(); const todo = `Para: ${CORREO_PEDIDOS}\nAsunto: ${t.asunto}\n\n${t.cuerpo}`;
+      try { await navigator.clipboard.writeText(todo); avisar('Texto copiado. Pégalo en un correo o WhatsApp.'); }
+      catch (e2) { const a = hz('textarea', 'pd-respaldo'); a.value = todo; a.readOnly = true; f.append(a); a.select(); avisar('Selecciona y copia el texto de abajo.'); }
+    });
+    dlgS.showModal();
+  }
+  window.lokiSerDist = abrirSerDist; window.lokiAcceso = () => { if (!DIST) abrirAcceso(); };
   function salirDist() { try { localStorage.removeItem('loki-dist'); } catch (e) { /* nada */ } location.reload(); }
   pintarBoton();
 
@@ -3630,7 +3707,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     });
     // Pie.
     const pie = el('footer', 'cl-pie'); const pin = el('div', 'cl-pie-in');
-    const c1 = el('div'); c1.append(el('h3', null, 'Tienda de tenis de mesa'), el('p', null, 'Gomas, maderas y raquetas Loki. Compra en esta vista o entra a la tienda en 3D y toma cada producto en la mano.'), boton('cl-btn', 'Entrar a la tienda 3D', () => verEn3D(null)));
+    const c1 = el('div'); c1.append(el('h3', null, 'Tienda de tenis de mesa'), el('p', null, 'Gomas, maderas y raquetas Loki. Arma tu consulta en esta vista o entra a la tienda en 3D y toma cada producto en la mano.'), boton('cl-btn', 'Entrar a la tienda 3D', () => verEn3D(null)));
     const c2 = el('div'); c2.append(el('h3', null, 'Categorías')); CATEGORIAS.filter((c) => c.items.length).forEach((c) => c2.append(boton('link', c.n, () => irSeccion(c.id))));
     const c3 = el('div'); c3.append(el('h3', null, 'Ayuda'),
       boton('link', 'Ayúdame a elegir', () => document.getElementById('ayudaBtn').click()),
@@ -3639,7 +3716,10 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
       (() => { const x = el('a', 'link', 'Catálogo de equivalencias (PDF)'); x.href = CAT_URL + 'catalogo-equivalencias-A4.pdf'; x.target = '_blank'; x.rel = 'noopener'; if (CAT_URL === 'catalogo/') x.setAttribute('download', ''); return x; })(),
       boton('link', 'Buscar un producto', () => { const d = document.querySelector('[data-dock="buscar"]'); if (window.innerWidth <= 760 && d) d.click(); else document.getElementById('buscar').focus(); }),
       boton('link', 'Volver arriba', () => clasica.scrollTo({ top: 0, behavior: sinMovimiento ? 'auto' : 'smooth' })));
-    pin.append(c1, c2, c3); pie.append(pin);
+    const c4 = el('div'); c4.append(el('h3', null, 'Distribuidores'), el('p', null, '¿Tienes club, academia o tienda? Trabajemos juntos.'),
+      boton('link', 'Quiero ser distribuidor', () => window.lokiSerDist && window.lokiSerDist()),
+      boton('link', 'Acceso distribuidores', () => { const b = document.querySelector('.pd-dist'); if (b) b.click(); }));
+    pin.append(c1, c2, c3, c4); pie.append(pin);
     clasica.append(hero, ventajas, cats, secciones, pie);
     clasica.addEventListener('scroll', () => document.body.classList.toggle('cl-bajo', clasica.scrollTop > 120), { passive: true });
     clasica.addEventListener('pointerdown', () => cerrarPanel());
@@ -3690,7 +3770,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     const dockBtn = (clave, texto, ico) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.mdock = clave; b.innerHTML = '<span class="ico" aria-hidden="true">' + ico + '</span>' + texto; dock.append(b); return b; };
     const dGomas = dockBtn('gomas', 'Gomas', SVG.gomas), dMaderas = dockBtn('maderas', 'Maderas', SVG.maderas), dRaquetas = dockBtn('raquetas', 'Raquetas', SVG.raquetas);
     const dEncuentra = dockBtn('encuentra', 'Encuentra', SVG.encuentra); dEncuentra.setAttribute('aria-label', 'Encuentra tu raqueta');
-    const dCotiza = dockBtn('cotiza', 'Cotización', SVG.cotiza); const nCot = document.createElement('span'); nCot.className = 'm-n'; dCotiza.append(nCot);
+    const dCotiza = dockBtn('cotiza', 'Consulta', SVG.cotiza); const nCot = document.createElement('span'); nCot.className = 'm-n'; dCotiza.append(nCot);
     // Barra de arriba
     const top = document.createElement('div'); top.className = 'm-top';
     top.innerHTML = '<button type="button" class="m-menu" aria-expanded="false" aria-label="Menú"><span aria-hidden="true">☰</span>Menú</button>'
@@ -3715,7 +3795,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     bLogo.addEventListener('click', () => { cerrarPanel(); marcar(''); if (enClasica()) clasica.scrollTo({ top: 0, behavior: sinMovimiento ? 'auto' : 'smooth' }); else { soltar(); caminarA('entrada'); } });
     // número de la cotización: se lee del botón de la lista
     const pdBtn = document.querySelector('.pd-btn');
-    const leerN = () => { const m = pdBtn && pdBtn.textContent.match(/\((\d+)\)/); nCot.textContent = m ? m[1] : ''; dCotiza.firstChild.nextSibling.textContent = pdBtn && /Orden/.test(pdBtn.textContent) ? 'Orden' : 'Cotización'; };
+    const leerN = () => { const m = pdBtn && pdBtn.textContent.match(/\((\d+)\)/); nCot.textContent = m ? m[1] : ''; dCotiza.firstChild.nextSibling.textContent = pdBtn && /Orden/.test(pdBtn.textContent) ? 'Orden' : 'Consulta'; };
     if (pdBtn) { new MutationObserver(leerN).observe(pdBtn, { childList: true, characterData: true, subtree: true }); leerN(); }
     // Menú ☰ (mismo panel de abajo)
     bMenu.addEventListener('click', () => abrirPanel('m-menu', bMenu, (el) => {
@@ -3731,8 +3811,9 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
       chip(ayuda, 'Ayúdame a elegir', () => { abierto = null; abrirPanel('ayuda', bMenu, pintarAyuda); });
       const cuenta = sec('Mi cuenta');
       const pdDist = document.querySelector('.pd-dist');
-      chip(cuenta, pdDist ? pdDist.textContent : 'Soy distribuidor', () => { cerrarPanel(); if (pdDist) pdDist.click(); });
-      chip(cuenta, 'Mi cotización', () => { cerrarPanel(); if (pdBtn) pdBtn.click(); });
+      chip(cuenta, pdDist ? pdDist.textContent : '👤 Acceso distribuidores', () => { cerrarPanel(); if (pdDist) pdDist.click(); });
+      chip(cuenta, 'Mi consulta', () => { cerrarPanel(); if (pdBtn) pdBtn.click(); });
+      chip(cuenta, 'Quiero ser distribuidor', () => { cerrarPanel(); if (window.lokiSerDist) window.lokiSerDist(); });
       const vista = sec('Vista de la tienda');
       chip(vista, enClasica() ? 'Entrar a la tienda en 3D' : 'Ver como tienda normal', () => { cerrarPanel(); ponerVista(enClasica() ? '3d' : 'clasica'); });
     }));
