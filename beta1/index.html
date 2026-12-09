@@ -517,6 +517,54 @@
   .comp-nota { margin: 14px 0 0; color: var(--tenue); font-size: .78rem; max-width: 70ch; }
   .flotante .busca input#buscar { width: 160px; }
   /* «Encuentra tu raqueta» (web 1.14) */
+  /* 1.30 «Compara 2 gomas» */
+  .vs-elige { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 12px; }
+  .vs-sel { display: grid; gap: 4px; font-size: .78rem; color: var(--tenue); min-width: 0; }
+  .vs-sel select { width: 100%; min-height: 40px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: #23262e; color: #ffffff; font: 600 .9rem var(--cuerpo); padding: 0 8px; color-scheme: dark; }
+  /* La lista que se despliega: fondo oscuro sólido y letra blanca (antes la letra salía del mismo color del fondo). */
+  .vs-sel select option { background: #23262e; color: #ffffff; }
+  .vs-sa span { color: #ff8a8d; } .vs-sb span { color: #7fd3f9; }
+  .vs-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 12px; }
+  .vs-card { border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 10px 12px 12px; background: rgba(255,255,255,0.04); min-width: 0; }
+  .vs-card h4 { margin: 2px 0 6px; font: 700 1rem var(--cuerpo); }
+  .vs-card canvas { position: relative !important; inset: auto !important; z-index: auto !important; height: auto; display: block; width: 100%; border-radius: 10px; touch-action: none; cursor: grab; }
+  .vs-card canvas:active { cursor: grabbing; }
+  .vs-rq canvas { background: radial-gradient(circle at 50% 40%, rgba(255,255,255,0.10), rgba(255,255,255,0) 65%); }
+  .vs-pie { margin: 6px 0 0; font-size: .74rem; color: var(--tenue); text-align: center; }
+  .vs-ley { display: flex; gap: 14px; flex-wrap: wrap; margin: 0; font-size: .8rem; }
+  .vs-ley span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .vs-ka::before { background: #ff5a5f; } .vs-kb::before { background: #4fc3f7; }
+  .vs-pa { fill: rgba(255, 90, 95, 0.22); stroke: #ff5a5f; stroke-width: 2; stroke-linejoin: round; }
+  .vs-pb { fill: rgba(79, 195, 247, 0.22); stroke: #4fc3f7; stroke-width: 2; stroke-linejoin: round; }
+  .vs-barras { display: grid; gap: 6px; margin-top: 8px; }
+  .vs-fila { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: center; font-size: .78rem; }
+  .vs-n { color: var(--tenue); }
+  .vs-l { display: grid; grid-template-columns: minmax(0, 1fr) 4.6em; gap: 6px; align-items: center; }
+  .vs-l b { font-variant-numeric: tabular-nums; font-size: .76rem; }
+  .vs-pista { display: block; height: 7px; border-radius: 4px; background: rgba(255,255,255,0.1); overflow: hidden; }
+  .vs-bar { display: block; height: 100%; border-radius: 4px; } .vs-bar.vs-a { background: #ff5a5f; } .vs-bar.vs-b { background: #4fc3f7; }
+  .vs-res { margin: 10px 0 0; padding-left: 18px; font-size: .8rem; color: var(--texto); }
+  .vs-res li { margin: 2px 0; }
+  .vs-vuelo { margin-top: 12px; }
+  .vs-marco { position: relative; }
+  .vs-marco canvas { background: linear-gradient(#1b1e26, #111318); }
+  .vs-vmax { position: absolute; left: 10px; top: 8px; display: grid; gap: 2px; pointer-events: none; }
+  .vs-vmax p { margin: 0; font-size: .74rem; display: flex; gap: 8px; align-items: baseline; text-shadow: 0 1px 2px #000; }
+  .vs-vmax b { font-variant-numeric: tabular-nums; font-size: .9rem; }
+  .vs-va { border-left: 3px solid #ff5a5f; padding-left: 6px; } .vs-vb { border-left: 3px solid #4fc3f7; padding-left: 6px; }
+  .vs-ctrl { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: end; margin-top: 10px; }
+  .vs-chips { display: flex; gap: 6px; }
+  .vs-btn { min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.07); color: var(--texto); font: 600 .8rem var(--cuerpo); cursor: pointer; }
+  .vs-btn:hover { background: rgba(255,255,255,0.14); } .vs-btn[aria-pressed="true"] { background: #4fc3f7; color: #0b1220; border-color: #4fc3f7; }
+  .vs-rango { display: grid; gap: 2px; font-size: .76rem; color: var(--tenue); min-width: 220px; flex: 1; }
+  .vs-extremos { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+  .vs-extremos input { width: 100%; accent-color: #4fc3f7; }
+  .vs-resul { margin-top: 10px; display: grid; gap: 4px; font-size: .84rem; }
+  .vs-resul p { margin: 0; } .vs-ra b { color: #ff8a8d; } .vs-rb b { color: #7fd3f9; }
+  .vs-ir { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  @media (max-width: 900px) { .vs-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 620px) { .vs-elige { grid-template-columns: minmax(0, 1fr); } .vs-fila { grid-template-columns: 6.8em minmax(0, 1fr) minmax(0, 1fr); } .vs-l { grid-template-columns: minmax(0, 1fr); } .vs-l b { font-size: .7rem; } }
+  .rm-enlace { margin: 10px 0 2px; display: grid; gap: 4px; } .rm-enlace a { justify-self: start; padding: 9px 14px; border-radius: 10px; background: #23262e; color: #fff; border: 1px solid #ffc25e; font-weight: 700; text-decoration: none; } .rm-enlace a:hover { background: #ffc25e; color: #111; } .rm-enlace small { opacity: .75; font-size: .78rem; }
   .gx-item { color: #ffffff; background: rgba(255,255,255,0.1); }
   .gx .resultado { min-width: 0; }
   .gx-texto { margin: 0 0 10px; color: var(--tenue); font-size: .88rem; max-width: 72ch; }
@@ -933,7 +981,7 @@
   <button type="button" class="ayuda-btn" id="ayudaBtn" aria-expanded="false">Ayúdame a elegir</button>
 </div>
 <div class="aviso-vista cristal" id="avisoVista" role="status" hidden>La vista clásica (tienda normal con fotos y cuadrícula) está en construcción. Muy pronto podrás elegirla aquí.</div>
-<span class="version">Web 1.29</span>
+<span class="version">Web 1.30</span>
 <div class="cargando" id="cargando">Abriendo la tienda…</div>
 <main id="clasica" aria-label="Vista clásica de la tienda"></main>
 <dialog id="clDetalle" aria-label="Ficha del producto"></dialog>
@@ -999,7 +1047,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   const PRODUCTOS = [...GOMAS, ...MADERAS, ...RAQUETAS, ...PEGANTES, ...CATALOGO].filter((p) => p.id !== 'goma-rxton9-ljk');
 
   // 1.18: precios SOLO para distribuidores (cifrados). Público: listado + cotizar.
-  const PRIV = {"n": 250000, "d": [{"s": "VN59VLn/a5FqRh4G5WC9UA==", "i": "584cde95OqUD8Vyi", "c": "OJmLiOWiWoeZCoZiLUUtFil+tUSb9k+Ya+L7fglzRgAMwiF2SzGcCOatcL8v0QAtn9q8APplrh9yv8awOP7e/D1YSpvUrantVU1quTGIHvpK5Z4JVT2VMdKC"}], "i": "6hrsQAHt4GGuHF2k", "c": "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"};
+  const PRIV = {"n": 250000, "d": [{"s": "yAgzT8t+gIfNyczii+USLg==", "i": "pGt6dhOpuuleLBt6", "c": "pr1q8CsrqX4wwygxLFbS9O2b4n2rdu9DFYnp92PsBlj8heHEfuU84tHX+45RKwdzruoehKcfdXZwcGES9Xmc+zLsSmhB4ADe8JIPU73BusFxOcYhMJeBOOU1"}], "i": "R1XvWAjdFo15nYTf", "c": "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"};
   const RANGO = {"goma-rxton1": 1, "goma-rxton1-pro": 3, "goma-rxton1-train": 1, "goma-rxton3-pink": 3, "goma-rxton3-blue": 3, "goma-kirin-k1": 4, "goma-kirin-lp": 9, "goma-kirin-mp": 9, "goma-kirin-sp": 9, "goma-telson100": 12, "goma-telson-speed": 12, "goma-telson-germany": 12, "goma-rxton9-ljk": 15, "goma-rxton9-player": 16, "goma-rxton3": 5, "goma-rxton3-pro": 6, "goma-rxton5": 5, "goma-rxton5-neo": 9, "goma-rxton5-pro": 9, "goma-rxton7": 12, "goma-rxton9": 13, "goma-kirin-k3": 7, "goma-kirin-k5": 8, "goma-arthur-asia": 12, "goma-arthur-europe": 12, "goma-arthur-diamond": 12, "madera-kirin-k1": 1, "madera-kirin-k1-carbon": 7, "madera-rxton1-carbon": 3, "madera-rxton9-pro": 14, "raqueta-r2star": 11, "pegante-booster": 10, "c-016": 8, "c-037": 14, "c-053": 18, "c-078": 13, "c-r9cn": 17, "c-110": 11, "c-111": 0, "c-112": 2}, RANGO_100K = 12;
   const normCodigo = (c) => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   const deB64 = (t) => Uint8Array.from(atob(t), (ch) => ch.charCodeAt(0));
@@ -2024,6 +2072,28 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   // Organización propia: buscador libre + tarjetas por producto Loki con las marcas a las que se parece.
   const EQUIV = [["Andro", "Madera", "Treiber K", "c-037"], ["Andro", "Goma", "Rasanter R42", "goma-kirin-k5"], ["Andro", "Goma", "Rasanter R47", "goma-telson-germany"], ["Butterfly", "Madera", "Fan Zhendong ALC", "c-042"], ["Butterfly", "Madera", "Fan Zhendong Super ALC", "c-044"], ["Butterfly", "Madera", "Harimoto Innerforce ALC", "c-043"], ["Butterfly", "Madera", "Innerforce Layer ALC", "c-043"], ["Butterfly", "Madera", "Lin Gaoyuan ALC", "c-042"], ["Butterfly", "Madera", "Michael Maze", "c-031"], ["Butterfly", "Madera", "Ovtcharov Innerforce ALC", "c-042"], ["Butterfly", "Madera", "Petr Korbel", "c-027"], ["Butterfly", "Madera", "Primorac", "c-027"], ["Butterfly", "Madera", "Primorac Carbon (TAMCA 5000)", "c-044"], ["Butterfly", "Madera", "Sardius", "c-031"], ["Butterfly", "Madera", "Timo Boll ALC", "c-055"], ["Butterfly", "Madera", "Timo Boll CAF", "madera-kirin-k1-carbon"], ["Butterfly", "Madera", "Timo Boll Spirit", "c-055"], ["Butterfly", "Madera", "Viscaria", "c-042"], ["Butterfly", "Madera", "Zhang Jike ALC", "c-048"], ["Butterfly", "Goma", "Dignics 05", "goma-arthur-europe"], ["Butterfly", "Goma", "Dignics 09C", "c-077"], ["Butterfly", "Goma", "Feint Long III (picos largos)", "goma-kirin-lp"], ["Butterfly", "Goma", "Rozena", "goma-kirin-k5"], ["Butterfly", "Goma", "Sriver", "goma-kirin-k3"], ["Butterfly", "Goma", "Tenergy 05", "goma-arthur-diamond"], ["Butterfly", "Goma", "Tenergy 05 FX", "goma-telson100"], ["Butterfly", "Goma", "Tenergy 64", "goma-telson-speed"], ["Butterfly", "Goma", "Tenergy 80", "goma-telson-germany"], ["DHS", "Madera", "Hurricane 301", "c-032"], ["DHS", "Madera", "W968", "c-054"], ["DHS", "Madera", "Hurricane Long 5", "c-053"], ["DHS", "Madera", "Hurricane Long 5X", "c-053"], ["DHS", "Madera", "Power-G PG7", "c-030"], ["DHS", "Goma", "Hurricane 3 Neo", "c-078"], ["DHS", "Goma", "Hurricane 3 Provincial", "goma-rxton3-pro"], ["DHS", "Goma", "Hurricane 8", "goma-rxton1-pro"], ["DHS", "Goma", "Hurricane 8-80", "goma-rxton1-pro"], ["Donic", "Madera", "Appelgren Allplay", "madera-kirin-k1-carbon"], ["Donic", "Goma", "Baracuda", "goma-kirin-k5"], ["Joola", "Madera", "Nobilis", "c-038"], ["Joola", "Goma", "Rhyzer 43", "goma-kirin-k5"], ["Joola", "Goma", "Rhyzer 48", "goma-telson-germany"], ["Nittaku", "Madera", "Acoustic", "c-027"], ["Nittaku", "Madera", "Goriki Danshi", "c-033"], ["Nittaku", "Madera", "Latika", "c-031"], ["Nittaku", "Madera", "Violin", "c-027"], ["Nittaku", "Goma", "Fastarc C-1", "goma-kirin-k5"], ["Nittaku", "Goma", "Fastarc G-1", "goma-telson-germany"], ["Nittaku", "Goma", "Moristo SP (picos cortos)", "goma-kirin-sp"], ["Stiga", "Madera", "Allround Classic", "madera-kirin-k1"], ["Stiga", "Madera", "Clipper CR", "c-031"], ["Stiga", "Madera", "Cybershape Carbon", "c-043"], ["Stiga", "Madera", "Infinity VPS V", "c-027"], ["Stiga", "Goma", "DNA Platinum XH", "goma-arthur-europe"], ["Stiga", "Goma", "DNA Pro H", "goma-telson-germany"], ["Stiga", "Goma", "DNA Pro M", "goma-kirin-k5"], ["Tibhar", "Madera", "Felix Lebrun Hyper Carbon", "c-044"], ["Tibhar", "Madera", "Samsonov Force Pro", "c-035"], ["Tibhar", "Madera", "Stratus Power Wood", "c-030"], ["Tibhar", "Goma", "Evolution EL-P", "goma-arthur-diamond"], ["Tibhar", "Goma", "Evolution FX-P", "goma-arthur-diamond"], ["Tibhar", "Goma", "Evolution MX-P", "goma-telson-germany"], ["Tibhar", "Goma", "Evolution MX-S", "goma-telson-germany"], ["Tibhar", "Goma", "Hybrid K3", "c-077"], ["Victas", "Madera", "Koki Niwa Wood", "c-031"], ["Victas", "Goma", "Curl P1V (picos largos)", "goma-kirin-lp"], ["Victas", "Goma", "V>15 Extra", "goma-kirin-k3"], ["Victas", "Goma", "VS>401", "goma-kirin-k5"], ["Xiom", "Madera", "36.5 ALX", "c-038"], ["Xiom", "Madera", "Ice Cream AZX", "c-033"], ["Xiom", "Madera", "Offensive S", "c-030"], ["Xiom", "Madera", "Stradivarius", "c-042"], ["Xiom", "Goma", "Jekyll & Hyde V47.5", "c-077"], ["Xiom", "Goma", "Omega VII Euro", "goma-arthur-diamond"], ["Xiom", "Goma", "Omega VII Pro", "goma-telson-germany"], ["Xiom", "Goma", "Vega Europe", "goma-telson-speed"], ["Xiom", "Goma", "Vega Intro", "goma-kirin-k1"], ["Xiom", "Goma", "Vega Pro", "goma-telson-germany"], ["Yasaka", "Madera", "Ma Lin Extra Offensive", "c-025"], ["Yasaka", "Madera", "Sweden Classic", "madera-kirin-k1-carbon"], ["Yasaka", "Madera", "Sweden Extra", "c-027"], ["Yasaka", "Goma", "Mark V", "goma-kirin-k1"], ["Yasaka", "Goma", "Rakza 7", "goma-telson-germany"], ["Yasaka", "Goma", "Rakza 7 Soft", "goma-arthur-diamond"], ["Yinhe", "Madera", "Pro-01", "c-035"], ["Yinhe", "Madera", "T-11+", "c-029"], ["Yinhe", "Madera", "V14 Pro", "c-037"], ["Yinhe", "Goma", "Moon Pro", "goma-kirin-k5"], ["Butterfly", "Madera", "Super Viscaria", "c-044"], ["Butterfly", "Madera", "Ovtcharov Innerforce ALC", "c-043", "c"], ["Tibhar", "Madera", "Felix Lebrun Hyper Carbon", "c-045", "c"], ["Butterfly", "Madera", "Timo Boll CAF", "c-035", "c"], ["Butterfly", "Madera", "Sardius", "c-035", "c"], ["Butterfly", "Madera", "Michael Maze", "c-042", "c"], ["Yinhe", "Madera", "T-11+", "c-028", "c"], ["Xiom", "Madera", "Ice Cream AZX", "c-042", "c"], ["Donic", "Madera", "Appelgren Allplay", "madera-kirin-k1", "c"], ["Yasaka", "Madera", "Sweden Classic", "madera-kirin-k1", "c"], ["Nittaku", "Madera", "Goriki Danshi", "c-031", "c"], ["Tibhar", "Madera", "Samsonov Force Pro", "c-031", "c"], ["Stiga", "Goma", "Calibra LT", "goma-telson-speed", "p"], ["Stiga", "Goma", "Calibra LT Spin", "goma-telson-speed", "p"], ["Stiga", "Goma", "Calibra LT Sound", "goma-telson-speed", "p"], ["Stiga", "Goma", "Calibra LT Plus", "goma-arthur-diamond", "p"], ["Butterfly", "Goma", "Dignics 64", "goma-arthur-europe", "p"], ["Butterfly", "Goma", "Dignics 80", "goma-arthur-europe", "p"], ["Butterfly", "Goma", "Glayzer", "goma-arthur-diamond", "p"], ["Butterfly", "Goma", "Glayzer 09C", "c-077", "p"], ["Butterfly", "Goma", "Tenergy 05 Hard", "goma-arthur-europe", "p"], ["Butterfly", "Goma", "Tenergy 19", "goma-arthur-diamond", "p"], ["Butterfly", "Goma", "Tenergy 25", "goma-arthur-diamond", "p"], ["Butterfly", "Goma", "Tenergy 25 FX", "goma-telson100", "p"], ["Butterfly", "Goma", "Tenergy 64 FX", "goma-telson-speed", "p"], ["Butterfly", "Goma", "Tenergy 80 FX", "goma-telson100", "p"], ["Butterfly", "Goma", "Roundell", "goma-kirin-k3", "p"], ["Butterfly", "Goma", "Bryce High Speed", "goma-telson-speed", "p"], ["Butterfly", "Goma", "Bryce Speed FX (descontinuada)", "goma-telson-speed", "p"], ["Butterfly", "Goma", "Tackiness Chop II", "goma-rxton3-pro", "p"], ["Butterfly", "Goma", "Impartial XS", "goma-kirin-sp", "p"], ["Butterfly", "Goma", "Speedy P.O.", "goma-kirin-sp", "p"], ["Butterfly", "Goma", "Challenger Attack", "goma-kirin-sp", "p"], ["Butterfly", "Goma", "Feint Long II", "goma-kirin-lp", "p"], ["Butterfly", "Goma", "Feint Soft", "goma-kirin-lp", "p"], ["Butterfly", "Madera", "Timo Boll ZLC", "c-046", "p"], ["Butterfly", "Madera", "Fan Zhendong ZLC", "c-046", "p"], ["Butterfly", "Madera", "Fan Zhendong Super ZLC", "c-046", "p"], ["Butterfly", "Madera", "Zhang Jike ZLC (descontinuada)", "c-046", "p"], ["Butterfly", "Madera", "Zhang Jike Super ZLC (descontinuada)", "c-046", "p"], ["Butterfly", "Madera", "Lin Yun-Ju Super ZLC", "c-046", "p"], ["Butterfly", "Madera", "Mizutani Jun ZLC", "c-046", "p"], ["Butterfly", "Madera", "Mizutani Jun Super ZLC", "c-046", "p"], ["Butterfly", "Madera", "Freitas ALC", "c-042", "p"], ["Butterfly", "Madera", "Outerforce ALC", "c-042", "p"], ["Butterfly", "Madera", "Outerforce ZLC", "c-046", "p"], ["Butterfly", "Madera", "Lim Jonghoon Advance FL", "c-042", "p"], ["Butterfly", "Madera", "Harimoto Innerforce Super ALC", "c-045", "p"], ["Butterfly", "Madera", "Harimoto Innerforce ZLC", "c-047", "p"], ["Butterfly", "Madera", "Harimoto Innerforce Super ZLC", "c-047", "p"], ["Butterfly", "Madera", "Innerforce Layer ALC.S", "c-043", "p"], ["Butterfly", "Madera", "Innerforce Layer ZLC", "c-047", "p"], ["Butterfly", "Madera", "Franziska Innerforce ZLC", "c-047", "p"], ["Butterfly", "Madera", "Korbel SK7", "c-031", "p"], ["Butterfly", "Madera", "SK7 Classic", "c-031", "p"], ["Butterfly", "Madera", "Hadraw 5", "c-027", "p"], ["Butterfly", "Madera", "Falcima", "c-027", "p"], ["Butterfly", "Madera", "Kong Linghui", "c-027", "p"], ["Butterfly", "Madera", "Maze Advance", "c-025", "p"], ["Butterfly", "Madera", "TB5 Alpha FL", "c-025", "p"], ["Butterfly", "Madera", "Xstar V", "c-027", "p"], ["Butterfly", "Madera", "Andrzej Grubba", "madera-kirin-k1", "p"], ["Butterfly", "Madera", "Maze Magic", "madera-kirin-k1", "p"], ["Donic", "Goma", "Bluegrip J1", "goma-arthur-europe", "p"], ["Donic", "Goma", "Bluegrip J2", "goma-arthur-europe", "p"], ["Donic", "Goma", "Bluegrip J3", "goma-arthur-europe", "p"], ["Donic", "Goma", "Bluegrip C1", "c-077", "p"], ["Donic", "Goma", "Bluegrip C2", "c-077", "p"], ["Donic", "Goma", "Bluestar A1", "c-077", "p"], ["Donic", "Goma", "Bluestar A2", "c-077", "p"], ["Donic", "Goma", "Bluefire M1 Turbo", "goma-arthur-europe", "p"], ["Donic", "Goma", "Bluefire M1", "goma-telson-germany", "p"], ["Donic", "Goma", "Bluefire M2", "goma-telson-germany", "p"], ["Donic", "Goma", "Bluefire M3", "goma-telson-speed", "p"], ["Donic", "Goma", "Bluestorm Z1 Turbo", "goma-arthur-europe", "p"], ["Donic", "Goma", "Bluestorm Z1", "goma-telson100", "p"], ["Donic", "Goma", "Bluestorm Z3", "goma-telson-speed", "p"], ["Donic", "Goma", "Acuda S1", "goma-telson-germany", "p"], ["Donic", "Goma", "Acuda S2", "goma-telson-germany", "p"], ["Donic", "Goma", "Acuda S3", "goma-telson-speed", "p"], ["Donic", "Goma", "Coppa / Coppa Tenero", "goma-kirin-k1", "p"], ["Donic", "Goma", "Desto F1 / F1 Plus", "goma-kirin-k5", "p"], ["Donic", "Goma", "Desto F2", "goma-kirin-k3", "p"], ["Donic", "Goma", "Desto F3 / F3 Big Slam", "goma-kirin-k3", "p"], ["Donic", "Goma", "Desto F4 / Desto First / Desto Next", "goma-kirin-k1", "p"], ["Donic", "Goma", "Vario / Vario Soft / Vario Big Slam", "goma-kirin-k1", "p"], ["Donic", "Goma", "Liga / Liga Plus", "goma-kirin-k1", "p"], ["Donic", "Goma", "Twingo / Twingo Plus", "goma-kirin-k1", "p"], ["Donic", "Goma", "Akkadi Taichi", "goma-rxton1-pro", "p"], ["Donic", "Goma", "Piranja CD", "goma-kirin-lp", "p"], ["Donic", "Goma", "Piranja TEC", "goma-kirin-lp", "p"], ["Donic", "Goma", "Baxster F1-A", "goma-kirin-sp", "p"], ["Donic", "Madera", "Persson Powerplay Senso V1", "c-031", "p"], ["Donic", "Madera", "Original True Carbon", "c-042", "p"], ["Donic", "Madera", "Original True Carbon Inner", "c-043", "p"], ["Donic", "Madera", "Dotec True Carbon Inner", "c-043", "p"], ["Yasaka", "Goma", "Rakza 7 Hard", "goma-arthur-europe", "p"], ["Yasaka", "Goma", "Rakza 9", "goma-telson100", "p"], ["Yasaka", "Goma", "Rakza X", "goma-arthur-diamond", "p"], ["Yasaka", "Goma", "Rakza X Soft", "goma-telson-speed", "p"], ["Yasaka", "Goma", "Rakza XX", "goma-arthur-europe", "p"], ["Yasaka", "Goma", "Rakza Z", "c-077", "p"], ["Yasaka", "Goma", "Rakza Z Extra Hard", "c-077", "p"], ["Yasaka", "Goma", "Rising Dragon II", "goma-rxton5-neo", "p"], ["Yasaka", "Goma", "Shining Dragon II", "goma-rxton9", "p"], ["Yasaka", "Goma", "Mark V HPS", "goma-kirin-k5", "p"], ["Yasaka", "Goma", "Mark V M2", "goma-kirin-k3", "p"], ["Yasaka", "Goma", "Mark V XS", "goma-rxton1-train", "p"], ["Yasaka", "Goma", "Rigan", "goma-telson-speed", "p"], ["Yasaka", "Goma", "Rakza PO", "goma-kirin-sp", "p"], ["Yasaka", "Goma", "Phantom 0012", "goma-kirin-lp", "p"], ["Yasaka", "Goma", "Phantom 0011", "goma-kirin-lp", "p"], ["Yasaka", "Madera", "Ma Lin Extra Offensive (hoy Myth Extra Offensive / YEO)", "c-025"], ["Yasaka", "Madera", "2040", "madera-kirin-k1", "p"], ["Yasaka", "Madera", "Extra 3D", "c-027", "p"], ["Yasaka", "Madera", "Goiabao 5", "c-025", "p"], ["Yasaka", "Madera", "Myth Extra Special (antes Ma Lin Extra Special)", "c-030", "p"], ["Yasaka", "Madera", "Max Wood", "c-031", "p"], ["Yasaka", "Madera", "Myth Carbon (antes Ma Lin Carbon)", "c-028", "p"], ["Yasaka", "Madera", "Myth Soft Carbon (antes Ma Lin Soft Carbon)", "madera-kirin-k1-carbon", "p"], ["Yasaka", "Madera", "Extra Offensive 7 Power (YEO 7 Power)", "c-033", "p"], ["Yasaka", "Madera", "Resonate GI", "c-034", "p"], ["Yasaka", "Madera", "Resonate GO", "c-035", "p"], ["Yasaka", "Madera", "Atletico Power", "c-055", "p"], ["Yasaka", "Madera", "Falck Carbon (clásica)", "c-034", "p"], ["Yasaka", "Madera", "Falck W7 (clásica)", "c-031", "p"], ["Victas", "Goma", "V>15 Stiff", "goma-telson-speed", "p"], ["Victas", "Goma", "V>15 Sticky", "c-077", "p"], ["Victas", "Goma", "V>15 Sticky Soft", "goma-rxton9", "p"], ["Victas", "Goma", "V>20 Double Extra", "goma-arthur-europe", "p"], ["Victas", "Goma", "V>20 Extra", "goma-telson-germany", "p"], ["Victas", "Goma", "V>22 Double Extra", "goma-arthur-europe", "p"], ["Victas", "Goma", "V>11 Extra", "goma-kirin-k3", "p"], ["Victas", "Goma", "V>01", "goma-kirin-k3", "p"], ["Victas", "Goma", "V>01 Stiff", "goma-kirin-k1", "p"], ["Victas", "Goma", "VENTUS Extra", "goma-kirin-k5", "p"], ["Victas", "Goma", "VENTUS Stiff", "goma-kirin-k3", "p"], ["Victas", "Goma", "VENTUS Regular / Regular α", "goma-kirin-k1", "p"], ["Victas", "Goma", "VJ>07 Regular", "goma-kirin-k1", "p"], ["Victas", "Goma", "VJ>07 Stiff", "goma-kirin-k3", "p"], ["Victas", "Goma", "Swat Spin", "goma-kirin-k1", "p"], ["Victas", "Goma", "Swat PW Spin", "goma-kirin-k3", "p"], ["Victas", "Goma", "XEGNA", "goma-rxton9", "p"], ["Victas", "Goma", "XEGNA SPIN", "c-077", "p"], ["Victas", "Goma", "TRIPLE Double Extra", "goma-arthur-asia", "p"], ["Victas", "Goma", "TRIPLE Extra", "goma-arthur-asia", "p"], ["Victas", "Goma", "TRIPLE Regular", "c-078", "p"], ["Victas", "Goma", "VS>402 Double Extra", "c-077", "p"], ["Victas", "Goma", "CURL P1V", "goma-kirin-lp"], ["Victas", "Goma", "CURL P2V / P3V / P3aV / P4V / P5V", "goma-kirin-lp", "p"], ["Victas", "Goma", "CURL P7V / P8V", "goma-kirin-lp", "p"], ["Victas", "Goma", "CURL P6V", "goma-kirin-mp", "p"], ["Victas", "Goma", "VO>101 / VO>102", "goma-kirin-sp", "p"], ["Victas", "Goma", "VO>103", "goma-kirin-sp", "p"], ["Victas", "Goma", "SPECTOL S1 / S2 / S3", "goma-kirin-sp", "p"], ["Victas", "Goma", "SPINPIPS D1 / D2", "goma-kirin-sp", "p"], ["Victas", "Madera", "Koki Niwa ZC", "c-046", "p"], ["Victas", "Madera", "Koki Niwa ZC Inner", "c-047", "p"], ["Victas", "Madera", "Koki Niwa Regias", "c-027", "p"], ["Victas", "Madera", "ZX-Gear Out", "c-046", "p"], ["Victas", "Madera", "ZX-Gear In", "c-047", "p"], ["Victas", "Madera", "Gladias AR", "c-055", "p"], ["Victas", "Madera", "Gladias HA", "c-038", "p"], ["Victas", "Madera", "Gladias EX", "c-035", "p"], ["Victas", "Madera", "Magnass", "c-045", "p"], ["Victas", "Madera", "Benedikt Duda AFC", "c-043", "p"], ["Victas", "Madera", "Fire Fall AC", "c-053", "p"], ["Victas", "Madera", "Fire Fall FC", "c-028", "p"], ["Victas", "Madera", "Swat", "c-030", "p"], ["Victas", "Madera", "Swat Speed", "c-030", "p"], ["Victas", "Madera", "Swat Power", "c-031", "p"], ["Victas", "Madera", "Swat 5PW", "c-027", "p"], ["Victas", "Madera", "Dyna Five", "c-027", "p"], ["Victas", "Madera", "Dyna Seven", "c-030", "p"], ["Victas", "Madera", "Dyna Carbon", "madera-kirin-k1-carbon", "p"], ["Victas", "Madera", "Euro Classic ALL+", "madera-kirin-k1", "p"], ["Victas", "Madera", "Euro Feeling OFF-", "c-027", "p"], ["Victas", "Madera", "Euro Power OFF", "c-030", "p"], ["Victas", "Madera", "Award Allround", "madera-kirin-k1", "p"], ["Victas", "Madera", "Award Offensive", "c-027", "p"], ["Stiga", "Goma", "DNA Platinum S", "goma-telson-speed", "p"], ["Stiga", "Goma", "DNA Platinum M", "goma-telson-germany", "p"], ["Stiga", "Goma", "DNA Platinum H", "goma-arthur-europe", "p"], ["Stiga", "Goma", "DNA Pro S", "goma-telson-speed", "p"], ["Stiga", "Goma", "DNA Hybrid M", "goma-rxton1-train", "p"], ["Stiga", "Goma", "DNA Hybrid H", "c-077", "p"], ["Stiga", "Goma", "DNA Hybrid XH", "c-077", "p"], ["Stiga", "Goma", "DNA Hybrid 55", "c-077", "p"], ["Stiga", "Goma", "DNA Dragon Grip 55", "c-077", "p"], ["Stiga", "Goma", "DNA Dragon Power 52.5 / 55 / 57.5", "c-077", "p"], ["Stiga", "Goma", "Helix Platinum M", "goma-telson-germany", "p"], ["Stiga", "Goma", "Helix Platinum H", "goma-arthur-europe", "p"], ["Stiga", "Goma", "Helix Platinum XH", "goma-arthur-europe", "p"], ["Stiga", "Goma", "Helix Platinum 55", "goma-arthur-europe", "p"], ["Stiga", "Goma", "Helix Hybrid M", "goma-rxton1-train", "p"], ["Stiga", "Goma", "Helix Hybrid H", "c-077", "p"], ["Stiga", "Goma", "Helix Hybrid XH", "c-077", "p"], ["Stiga", "Goma", "Helix Hybrid 55", "c-077", "p"], ["Stiga", "Goma", "Mantra Pro M", "goma-kirin-k3", "p"], ["Stiga", "Goma", "Mantra Pro H", "goma-telson-germany", "p"], ["Stiga", "Goma", "Mantra Pro XH", "goma-arthur-europe", "p"], ["Stiga", "Goma", "Mantra Control", "goma-kirin-k1", "p"], ["Stiga", "Goma", "Mantra Sound", "goma-telson-speed", "p"], ["Stiga", "Goma", "Eco Future M", "goma-kirin-k3", "p"], ["Stiga", "Goma", "Star Future S", "goma-kirin-k1", "p"], ["Stiga", "Madera", "Allround Classic Cybershape", "madera-kirin-k1", "p"], ["Stiga", "Madera", "Allround Evolution", "c-025", "p"], ["Stiga", "Madera", "Offensive Classic", "c-027", "p"], ["Stiga", "Madera", "Clipper (Clipper Wood / Classic)", "c-031", "p"], ["Stiga", "Madera", "Clipper Cybershape", "c-031", "p"], ["Stiga", "Madera", "Pure / Pure Cybershape", "c-031", "p"], ["Stiga", "Madera", "Cybershape Wood", "c-027", "p"], ["Stiga", "Madera", "Cybershape Carbon CWT (y Truls Edition)", "c-043", "p"], ["Stiga", "Madera", "Inspira CCF", "c-034", "p"], ["Stiga", "Madera", "Inspira Hybrid Carbon", "c-048", "p"], ["Stiga", "Madera", "Aura Hybrid Carbon (y Cybershape)", "c-053", "p"], ["Stiga", "Madera", "Wavy Ultra Fibre (y Cybershape)", "c-044", "p"], ["Stiga", "Madera", "Energy Wood V2 WRB", "madera-kirin-k1", "p"], ["Tibhar", "Goma", "Evolution MX-P 50°", "goma-arthur-europe", "p"], ["Tibhar", "Goma", "Evolution MX-D", "goma-arthur-europe", "p"], ["Tibhar", "Goma", "Evolution EL-S", "goma-arthur-diamond", "p"], ["Tibhar", "Goma", "Evolution EL-D", "goma-arthur-diamond", "p"], ["Tibhar", "Goma", "Evolution FX-S", "goma-telson-speed", "p"], ["Tibhar", "Goma", "Evolution FX-D", "goma-telson-speed", "p"], ["Tibhar", "Goma", "Hybrid K3 Pro", "c-077", "p"], ["Tibhar", "Goma", "Hybrid K3 FX", "goma-rxton1-train", "p"], ["Tibhar", "Goma", "Hybrid K1 (versión asiática)", "goma-rxton9", "p"], ["Tibhar", "Goma", "Hybrid K1 European", "c-077", "p"], ["Tibhar", "Goma", "Hybrid MK", "goma-rxton1-train", "p"], ["Tibhar", "Goma", "Hybrid MK Pro", "c-077", "p"], ["Tibhar", "Goma", "Hybrid MK FX", "goma-rxton1-train", "p"], ["Tibhar", "Goma", "Quantum X Pro", "goma-telson-germany", "p"], ["Tibhar", "Goma", "Quantum X Pro Soft", "goma-telson-speed", "p"], ["Tibhar", "Goma", "Aurus", "goma-telson-germany", "p"], ["Tibhar", "Goma", "Aurus Prime", "goma-telson-germany", "p"], ["Tibhar", "Goma", "Aurus Select", "goma-arthur-diamond", "p"], ["Tibhar", "Goma", "Aurus Soft", "goma-telson-speed", "p"], ["Tibhar", "Goma", "Aurus Sound", "goma-telson-speed", "p"], ["Tibhar", "Goma", "Infinity MX-P", "goma-arthur-europe", "p"], ["Tibhar", "Goma", "Infinity MX-S", "goma-arthur-europe", "p"], ["Tibhar", "Goma", "Genius", "goma-kirin-k3", "p"], ["Tibhar", "Goma", "Nimbus", "goma-kirin-k3", "p"], ["Tibhar", "Goma", "Nimbus Soft / Nimbus Sound", "goma-kirin-k1", "p"], ["Tibhar", "Goma", "Vari Spin D.TecS", "goma-kirin-k1", "p"], ["Tibhar", "Goma", "Volcano", "goma-kirin-k1", "p"], ["Tibhar", "Goma", "Grass D.TecS", "goma-kirin-lp", "p"], ["Tibhar", "Goma", "Speedy Soft D.TecS / Speedy Soft XD", "goma-kirin-sp", "p"], ["Tibhar", "Goma", "Speedy Soft MY", "goma-kirin-sp", "p"], ["Tibhar", "Madera", "Samsonov Force Pro Black Edition", "c-031", "p"], ["Tibhar", "Madera", "Samsonov Alpha", "c-027", "p"], ["Tibhar", "Madera", "Samsonov Premium Contact", "c-027", "p"], ["Tibhar", "Madera", "Samsonov Pure Wood", "madera-kirin-k1", "p"], ["Tibhar", "Madera", "Felix Lebrun ALL", "c-030", "p"], ["Tibhar", "Madera", "Alexis Lebrun OFF", "c-034", "p"], ["Tibhar", "Madera", "Alexis Lebrun ALL+", "madera-kirin-k1", "p"], ["Tibhar", "Madera", "Fortino Force", "c-053", "p"], ["Tibhar", "Madera", "Fortino Pro DC Inside", "c-043", "p"], ["Tibhar", "Madera", "Shang Kun Hybrid ZC", "c-046", "p"], ["Tibhar", "Madera", "Hybrid AC Inside (y Shang Kun Hybrid AC)", "c-053", "p"], ["Tibhar", "Madera", "Dynamic J7", "c-030", "p"], ["Tibhar", "Madera", "Dynamic JC", "c-028", "p"], ["Tibhar", "Madera", "AK23 (Annett Kaufmann)", "c-035", "p"], ["Tibhar", "Madera", "Oh Junsung", "c-037", "p"], ["Tibhar", "Madera", "IV-S", "c-027", "p"], ["Tibhar", "Madera", "Lebesson", "c-027", "p"], ["Tibhar", "Madera", "Szöcs Signature 1", "c-030", "p"], ["Tibhar", "Madera", "MK 7", "c-030", "p"], ["Tibhar", "Madera", "MK ALL", "madera-kirin-k1", "p"], ["Tibhar", "Madera", "Drinkhall Allround Classic", "madera-kirin-k1", "p"], ["Tibhar", "Madera", "Nimbus ALL", "c-030", "p"], ["Joola", "Goma", "Dynaryz ACC", "goma-telson-germany", "p"], ["Joola", "Goma", "Dynaryz AGR", "goma-arthur-europe", "p"], ["Joola", "Goma", "Dynaryz ZGX", "goma-arthur-europe", "p"], ["Joola", "Goma", "Dynaryz ZGR", "c-077", "p"], ["Joola", "Goma", "Dynaryz CMD", "goma-arthur-diamond", "p"], ["Joola", "Goma", "Tronix ACC", "goma-telson-germany", "p"], ["Joola", "Goma", "Tronix CMD", "goma-telson-speed", "p"], ["Joola", "Goma", "Rhyzer Pro 45", "goma-telson-germany", "p"], ["Joola", "Goma", "Rhyzer Pro 50", "goma-arthur-europe", "p"], ["Joola", "Goma", "Rhyzen Fire", "goma-kirin-k5", "p"], ["Joola", "Goma", "Rhyzen CMD", "goma-kirin-k1", "p"], ["Joola", "Goma", "Tango Ultra", "goma-kirin-k1", "p"], ["Joola", "Goma", "Express One (clásica)", "goma-kirin-sp", "p"], ["Joola", "Goma", "Express Ultra", "goma-kirin-sp", "p"], ["Joola", "Madera", "Zhou Qihao Hyper ARY-C 45", "c-044", "p"], ["Joola", "Madera", "Zhou Qihao Hyper ARY-C 90", "c-044", "p"], ["Joola", "Madera", "Vyzaryz Freeze HRD", "c-042", "p"], ["Joola", "Madera", "Vyzaryz Freeze", "c-042", "p"], ["Joola", "Madera", "Vyzaryz Hybrid", "c-046", "p"], ["Joola", "Madera", "Xylo 7", "c-030", "p"], ["Joola", "Madera", "Xylo 5", "c-027", "p"], ["Joola", "Madera", "Santoru KL-C Inner", "c-043", "p"], ["Joola", "Madera", "Santoru KL-C Outer", "c-042", "p"], ["Joola", "Madera", "Hugo Calderano KL-C Inner", "c-053", "p"], ["Joola", "Madera", "Tezzo Guardian", "c-030", "p"], ["Joola", "Madera", "Classic All", "madera-kirin-k1", "p"], ["Joola", "Madera", "Infinity Edge (descontinuada)", "c-043", "p"], ["Andro", "Goma", "Rasanter R50", "goma-arthur-europe", "p"], ["Andro", "Goma", "Rasanter R53", "goma-arthur-europe", "p"], ["Andro", "Goma", "Rasanter R45 (Energy Cell)", "goma-telson-germany", "p"], ["Andro", "Goma", "Rasanter R48 (Energy Cell)", "goma-telson-germany", "p"], ["Andro", "Goma", "Rasanter V42", "goma-telson-speed", "p"], ["Andro", "Goma", "Rasanter V47", "goma-telson100", "p"], ["Andro", "Goma", "Rasanter C48", "goma-telson-germany", "p"], ["Andro", "Goma", "Rasanter C53", "goma-arthur-europe", "p"], ["Andro", "Goma", "NUZN 45", "goma-telson-germany", "p"], ["Andro", "Goma", "NUZN 48", "goma-telson-germany", "p"], ["Andro", "Goma", "NUZN 50", "goma-arthur-europe", "p"], ["Andro", "Goma", "NUZN 55", "goma-arthur-europe", "p"], ["Andro", "Goma", "Chintac 52S", "c-078", "p"], ["Andro", "Goma", "Chintac 57S", "goma-arthur-asia", "p"], ["Andro", "Goma", "Hexer Grip SFX", "goma-telson-speed", "p"], ["Andro", "Goma", "Hexer Powergrip SFX", "goma-telson-speed", "p"], ["Andro", "Goma", "BYPE", "goma-telson-germany", "p"], ["Andro", "Goma", "BYPE SFX", "goma-telson-speed", "p"], ["Andro", "Goma", "GTT45", "goma-kirin-k5", "p"], ["Andro", "Goma", "Impuls Powersponge", "goma-kirin-k1", "p"], ["Andro", "Goma", "Impuls Speed", "goma-kirin-k1", "p"], ["Andro", "Goma", "Blowfish", "goma-kirin-sp", "p"], ["Andro", "Goma", "Blowfish+", "goma-kirin-sp", "p"], ["Andro", "Madera", "Treiber CO OFF/S", "c-035", "p"], ["Andro", "Madera", "Treiber CI OFF", "c-034", "p"], ["Andro", "Madera", "Treiber FO OFF/S", "c-029", "p"], ["Andro", "Madera", "Treiber FI OFF", "c-028", "p"], ["Andro", "Madera", "Synteliac ZCI", "c-047", "p"], ["Andro", "Madera", "Synteliac ZCO OFF/S", "c-046", "p"], ["Andro", "Madera", "Timber 5 ALL", "madera-kirin-k1", "p"], ["Andro", "Madera", "Timber 5 ALL/S", "madera-kirin-k1", "p"], ["Andro", "Madera", "Timber 5 OFF", "c-027", "p"], ["Andro", "Madera", "Timber 7 OFF", "c-030", "p"], ["Andro", "Madera", "Timber 7 OFF/S", "c-030", "p"], ["Andro", "Madera", "TP Ligna Basalt Inner", "c-034", "p"], ["Andro", "Madera", "TP Ligna CI", "c-034", "p"], ["Andro", "Madera", "TP Ligna CO", "c-035", "p"], ["DHS", "Goma", "Hurricane 3", "c-078", "p"], ["DHS", "Goma", "Hurricane 3 Provincial (esponja azul)", "goma-rxton3-pro"], ["DHS", "Goma", "Hurricane 3 Neo Provincial (esponja azul)", "goma-rxton9-player", "p"], ["DHS", "Goma", "Hurricane 3 National (esponja azul)", "goma-arthur-asia", "p"], ["DHS", "Goma", "Hurricane 3 Neo National (esponja azul)", "c-r9cn", "p"], ["DHS", "Goma", "Skyline 3", "goma-rxton7", "p"], ["DHS", "Goma", "Skyline 3 Neo", "goma-rxton7", "p"], ["DHS", "Goma", "Gold Arc 8", "goma-telson-germany", "p"], ["DHS", "Goma", "Gold Arc 5", "goma-kirin-k5", "p"], ["DHS", "Goma", "C8 (picos largos)", "goma-kirin-lp", "p"], ["DHS", "Goma", "PF4 (picos cortos)", "goma-kirin-sp", "p"], ["DHS", "Madera", "W968 (Hurricane Long 5 National)", "c-054"], ["DHS", "Madera", "Hurricane Long 5A", "c-053", "p"], ["DHS", "Madera", "Power-G PG5", "c-027", "p"], ["729", "Goma", "Battle 2 (Battle II)", "goma-rxton7", "p"], ["729", "Goma", "Battle 2 Provincial (esponja azul)", "goma-rxton9", "p"], ["729", "Goma", "Battle 2 National (esponja azul)", "c-r9cn", "p"], ["729", "Goma", "802 (picos cortos)", "goma-kirin-sp", "p"], ["729", "Goma", "755 (picos largos)", "goma-kirin-lp", "p"], ["Yinhe", "Goma", "Moon", "goma-kirin-k5", "p"], ["Yinhe", "Goma", "Big Dipper", "goma-rxton5-neo", "p"], ["Yinhe", "Goma", "Mercury 2 (Mercury II)", "goma-rxton1", "p"], ["Yinhe", "Goma", "955 (picos largos)", "goma-kirin-lp", "p"], ["Yinhe", "Madera", "T-11", "c-029", "p"], ["Yinhe", "Madera", "T-11s", "c-029", "p"], ["Yinhe", "Madera", "W-6", "c-027", "p"], ["Sanwei", "Goma", "Target National – Player Edition", "goma-rxton9-player", "p"], ["Sanwei", "Goma", "Target National CP-Tuned", "c-r9cn", "p"], ["Sanwei", "Goma", "New Target National", "c-078", "p"], ["Sanwei", "Goma", "Target 3rd Edition", "goma-rxton5-neo", "p"], ["Sanwei", "Goma", "Gear Hyper", "goma-rxton5-neo", "p"], ["Sanwei", "Goma", "T88-I", "goma-rxton1", "p"], ["Sanwei", "Goma", "T88-1S", "goma-rxton1", "p"], ["Sanwei", "Goma", "T88-III", "goma-rxton1", "p"], ["Sanwei", "Goma", "Ghost (picos cortos)", "goma-kirin-sp", "p"], ["Sanwei", "Goma", "Code (picos largos)", "goma-kirin-lp", "p"], ["Sanwei", "Madera", "Nitro", "c-042", "p"], ["Sanwei", "Madera", "Prism", "c-053", "p"], ["Sanwei", "Madera", "Breeze", "c-035", "p"], ["Sanwei", "Madera", "Froster Pro", "c-042", "p"], ["Sanwei", "Madera", "Verdi Inner", "c-043", "p"], ["Sanwei", "Madera", "Hynover", "c-043", "p"], ["Sanwei", "Madera", "Accumulator C", "madera-kirin-k1-carbon", "p"], ["Sanwei", "Madera", "Accumulator S", "madera-kirin-k1", "p"], ["Sanwei", "Madera", "Reson", "c-030", "p"], ["Sanwei", "Madera", "Echo", "c-027", "p"], ["Palio", "Goma", "AK47 Blue", "goma-rxton3-blue", "p"], ["Palio", "Goma", "AK47 Red", "goma-rxton3-pink", "p"]];
   let compTexto = '', compTipo = 'Todas';
+  // Gomas que existen en RubberMetrics (nombres de su dirección, revisados contra su mapa del sitio el 2026-12-09).
+  const RM = {"loki": {"c-077": "loki-telson-china","c-078": "loki-arthur-china","c-r9cn": "loki-rxton-9-china","goma-arthur-asia": "loki-arthur-asia","goma-arthur-diamond": "loki-arthur-europe-diamond","goma-arthur-europe": "loki-arthur-europe","goma-kirin-k1": "loki-kirin-k1","goma-kirin-k3": "loki-kirin-k3","goma-kirin-k5": "loki-kirin-k5","goma-kirin-lp": "loki-kirin-lp","goma-kirin-mp": "loki-kirin-mp","goma-kirin-sp": "loki-kirin-sp","goma-rxton1-train": "loki-rxton-1-t-gold-edition","goma-rxton3-blue": "loki-rxton-3-blue","goma-rxton3-pink": "loki-rxton-3-pink","goma-rxton3-pro": "loki-rxton-3-pro","goma-rxton5-neo": "loki-rxton-5-neo","goma-rxton7": "loki-rxton-7","goma-rxton9": "loki-rxton-9","goma-rxton9-player": "loki-rxton-9-pro","goma-telson-germany": "loki-telson-germany","goma-telson-speed": "loki-telson-speed","goma-telson100": "loki-telson-100"},"otra": {"Andro|Rasanter R42": "andro-rasanter-r42","Andro|Rasanter R47": "andro-rasanter-r47","Butterfly|Dignics 05": "butterfly-dignics-05","Butterfly|Dignics 09C": "butterfly-dignics-09c","Butterfly|Feint Long III (picos largos)": "butterfly-feint-long-iii","Butterfly|Rozena": "butterfly-rozena","Butterfly|Sriver": "butterfly-sriver","Butterfly|Tenergy 05": "butterfly-tenergy-05","Butterfly|Tenergy 05 FX": "butterfly-tenergy-05-fx","Butterfly|Tenergy 64": "butterfly-tenergy-64","Butterfly|Tenergy 80": "butterfly-tenergy-80","DHS|Hurricane 3 Neo": "dhs-hurricane-3-neo","DHS|Hurricane 8": "dhs-hurricane-8","DHS|Hurricane 8-80": "dhs-hurricane-8-80","Donic|Baracuda": "donic-baracuda","Joola|Rhyzer 48": "joola-rhyzer-48","Nittaku|Fastarc C-1": "nittaku-fastarc-c-1","Nittaku|Fastarc G-1": "nittaku-fastarc-g-1","Nittaku|Moristo SP (picos cortos)": "nittaku-moristo-sp","Stiga|DNA Platinum XH": "stiga-dna-platinum-xh","Tibhar|Evolution EL-P": "tibhar-evolution-el-p","Tibhar|Evolution FX-P": "tibhar-evolution-fx-p","Tibhar|Evolution MX-P": "tibhar-evolution-mx-p","Tibhar|Evolution MX-S": "tibhar-evolution-mx-s","Tibhar|Hybrid K3": "tibhar-hybrid-k3","Xiom|Omega VII Euro": "xiom-omega-vii-euro","Xiom|Omega VII Pro": "xiom-omega-vii-pro","Xiom|Vega Europe": "xiom-vega-europe","Xiom|Vega Intro": "xiom-vega-intro","Xiom|Vega Pro": "xiom-vega-pro","Yasaka|Mark V": "yasaka-mark-v","Yasaka|Rakza 7": "yasaka-rakza-7","Yasaka|Rakza 7 Soft": "yasaka-rakza-7-soft","Yinhe|Moon Pro": "yinhe-moon-pro","Stiga|Calibra LT Sound": "stiga-calibra-lt-sound","Butterfly|Dignics 64": "butterfly-dignics-64","Butterfly|Dignics 80": "butterfly-dignics-80","Butterfly|Glayzer": "butterfly-glayzer","Butterfly|Glayzer 09C": "butterfly-glayzer-09c","Butterfly|Tenergy 05 Hard": "butterfly-tenergy-05-hard","Butterfly|Tenergy 19": "butterfly-tenergy-19","Butterfly|Tenergy 25": "butterfly-tenergy-25","Butterfly|Tenergy 25 FX": "butterfly-tenergy-25-fx","Butterfly|Tenergy 64 FX": "butterfly-tenergy-64-fx","Butterfly|Tenergy 80 FX": "butterfly-tenergy-80-fx","Butterfly|Roundell": "butterfly-roundell","Butterfly|Bryce Speed FX (descontinuada)": "butterfly-bryce-speed-fx","Butterfly|Tackiness Chop II": "butterfly-tackiness-chop-ii","Butterfly|Impartial XS": "butterfly-impartial-xs","Butterfly|Speedy P.O.": "butterfly-speedy-p-o","Butterfly|Challenger Attack": "butterfly-challenger-attack","Butterfly|Feint Long II": "butterfly-feint-long-ii","Butterfly|Feint Soft": "butterfly-feint-soft","Donic|Bluegrip J1": "donic-bluegrip-j1","Donic|Bluegrip J2": "donic-bluegrip-j2","Donic|Bluegrip J3": "donic-bluegrip-j3","Donic|Bluegrip C1": "donic-bluegrip-c1","Donic|Bluegrip C2": "donic-bluegrip-c2","Donic|Bluestar A1": "donic-bluestar-a1","Donic|Bluestar A2": "donic-bluestar-a2","Donic|Bluefire M1 Turbo": "donic-bluefire-m1-turbo","Donic|Bluefire M1": "donic-bluefire-m1","Donic|Bluefire M2": "donic-bluefire-m2","Donic|Bluefire M3": "donic-bluefire-m3","Donic|Bluestorm Z1 Turbo": "donic-bluestorm-z1-turbo","Donic|Bluestorm Z1": "donic-bluestorm-z1","Donic|Bluestorm Z3": "donic-bluestorm-z3","Donic|Acuda S1": "donic-acuda-s1","Donic|Acuda S2": "donic-acuda-s2","Donic|Acuda S3": "donic-acuda-s3","Donic|Desto F2": "donic-desto-f2","Donic|Akkadi Taichi": "donic-akkadi-taichi","Donic|Piranja CD": "donic-piranja-cd","Donic|Piranja TEC": "donic-piranja-tec","Donic|Baxster F1-A": "donic-baxster-f1-a","Yasaka|Rakza 7 Hard": "yasaka-rakza-7-hard","Yasaka|Rakza 9": "yasaka-rakza-9","Yasaka|Rakza X": "yasaka-rakza-x","Yasaka|Rakza X Soft": "yasaka-rakza-x-soft","Yasaka|Rakza XX": "yasaka-rakza-xx","Yasaka|Rakza Z": "yasaka-rakza-z","Yasaka|Rakza Z Extra Hard": "yasaka-rakza-z-extra-hard","Yasaka|Rising Dragon II": "yasaka-rising-dragon-ii","Yasaka|Shining Dragon II": "yasaka-shining-dragon-ii","Yasaka|Mark V HPS": "yasaka-mark-v-hps","Yasaka|Mark V M2": "yasaka-mark-v-m2","Yasaka|Mark V XS": "yasaka-mark-v-xs","Yasaka|Rigan": "yasaka-rigan","Yasaka|Rakza PO": "yasaka-rakza-po","Yasaka|Phantom 0012": "yasaka-phantom-0012","Yasaka|Phantom 0011": "yasaka-phantom-0011","Victas|VENTUS Extra": "victas-ventus-extra","Victas|VENTUS Stiff": "victas-ventus-stiff","Victas|Swat Spin": "victas-swat-spin","Victas|Swat PW Spin": "victas-swat-pw-spin","Victas|XEGNA": "victas-xegna","Victas|XEGNA SPIN": "victas-xegna-spin","Victas|TRIPLE Double Extra": "victas-triple-double-extra","Victas|TRIPLE Extra": "victas-triple-extra","Victas|TRIPLE Regular": "victas-triple-regular","Stiga|DNA Platinum S": "stiga-dna-platinum-s","Stiga|DNA Platinum M": "stiga-dna-platinum-m","Stiga|DNA Platinum H": "stiga-dna-platinum-h","Stiga|DNA Hybrid M": "stiga-dna-hybrid-m","Stiga|DNA Hybrid H": "stiga-dna-hybrid-h","Stiga|DNA Hybrid XH": "stiga-dna-hybrid-xh","Stiga|DNA Hybrid 55": "stiga-dna-hybrid-55","Stiga|DNA Dragon Grip 55": "stiga-dna-dragon-grip-55","Stiga|Helix Platinum M": "stiga-helix-platinum-m","Stiga|Helix Platinum H": "stiga-helix-platinum-h","Stiga|Helix Platinum XH": "stiga-helix-platinum-xh","Stiga|Helix Platinum 55": "stiga-helix-platinum-55","Stiga|Helix Hybrid M": "stiga-helix-hybrid-m","Stiga|Helix Hybrid H": "stiga-helix-hybrid-h","Stiga|Helix Hybrid XH": "stiga-helix-hybrid-xh","Stiga|Helix Hybrid 55": "stiga-helix-hybrid-55","Stiga|Mantra Pro M": "stiga-mantra-pro-m","Stiga|Mantra Pro H": "stiga-mantra-pro-h","Stiga|Mantra Pro XH": "stiga-mantra-pro-xh","Stiga|Mantra Control": "stiga-mantra-control","Stiga|Mantra Sound": "stiga-mantra-sound","Stiga|Eco Future M": "stiga-eco-future-m","Stiga|Star Future S": "stiga-star-future-s","Tibhar|Evolution MX-P 50°": "tibhar-evolution-mx-p-50","Tibhar|Evolution MX-D": "tibhar-evolution-mx-d","Tibhar|Evolution EL-S": "tibhar-evolution-el-s","Tibhar|Evolution EL-D": "tibhar-evolution-el-d","Tibhar|Evolution FX-S": "tibhar-evolution-fx-s","Tibhar|Evolution FX-D": "tibhar-evolution-fx-d","Tibhar|Hybrid K3 Pro": "tibhar-hybrid-k3-pro","Tibhar|Hybrid K3 FX": "tibhar-hybrid-k3-fx","Tibhar|Hybrid MK": "tibhar-hybrid-mk","Tibhar|Hybrid MK Pro": "tibhar-hybrid-mk-pro","Tibhar|Hybrid MK FX": "tibhar-hybrid-mk-fx","Tibhar|Quantum X Pro": "tibhar-quantum-x-pro","Tibhar|Quantum X Pro Soft": "tibhar-quantum-x-pro-soft","Tibhar|Aurus": "tibhar-aurus","Tibhar|Aurus Prime": "tibhar-aurus-prime","Tibhar|Aurus Select": "tibhar-aurus-select","Tibhar|Aurus Soft": "tibhar-aurus-soft","Tibhar|Aurus Sound": "tibhar-aurus-sound","Tibhar|Infinity MX-P": "tibhar-infinity-mx-p","Tibhar|Infinity MX-S": "tibhar-infinity-mx-s","Tibhar|Genius": "tibhar-genius","Tibhar|Nimbus": "tibhar-nimbus","Tibhar|Volcano": "tibhar-volcano","Tibhar|Grass D.TecS": "tibhar-grass-d-tecs","Tibhar|Speedy Soft MY": "tibhar-speedy-soft-my","Joola|Dynaryz ACC": "joola-dynaryz-acc","Joola|Dynaryz AGR": "joola-dynaryz-agr","Joola|Dynaryz ZGX": "joola-dynaryz-zgx","Joola|Dynaryz ZGR": "joola-dynaryz-zgr","Joola|Dynaryz CMD": "joola-dynaryz-cmd","Joola|Tronix ACC": "joola-tronix-acc","Joola|Tronix CMD": "joola-tronix-cmd","Joola|Rhyzer Pro 45": "joola-rhyzer-pro-45","Joola|Rhyzer Pro 50": "joola-rhyzer-pro-50","Joola|Rhyzen Fire": "joola-rhyzen-fire","Joola|Rhyzen CMD": "joola-rhyzen-cmd","Joola|Tango Ultra": "joola-tango-ultra","Joola|Express Ultra": "joola-express-ultra","Andro|Rasanter R50": "andro-rasanter-r50","Andro|Rasanter R53": "andro-rasanter-r53","Andro|Rasanter R45 (Energy Cell)": "andro-rasanter-r45","Andro|Rasanter R48 (Energy Cell)": "andro-rasanter-r48","Andro|Rasanter V42": "andro-rasanter-v42","Andro|Rasanter V47": "andro-rasanter-v47","Andro|Rasanter C48": "andro-rasanter-c48","Andro|Rasanter C53": "andro-rasanter-c53","Andro|NUZN 45": "andro-nuzn-45","Andro|NUZN 48": "andro-nuzn-48","Andro|NUZN 50": "andro-nuzn-50","Andro|NUZN 55": "andro-nuzn-55","Andro|Chintac 52S": "andro-chintac-52s","Andro|Chintac 57S": "andro-chintac-57s","Andro|Hexer Grip SFX": "andro-hexer-grip-sfx","Andro|Hexer Powergrip SFX": "andro-hexer-powergrip-sfx","Andro|BYPE": "andro-bype","Andro|BYPE SFX": "andro-bype-sfx","Andro|GTT45": "andro-gtt45","Andro|Impuls Powersponge": "andro-impuls-powersponge","Andro|Impuls Speed": "andro-impuls-speed","Andro|Blowfish": "andro-blowfish","Andro|Blowfish+": "andro-blowfish-plus","DHS|Hurricane 3": "dhs-hurricane-3","DHS|Skyline 3": "dhs-skyline-3","DHS|C8 (picos largos)": "dhs-c8","DHS|PF4 (picos cortos)": "dhs-pf4","729|755 (picos largos)": "729-friendship-755","Yinhe|Moon": "yinhe-moon","Sanwei|Target National – Player Edition": "sanwei-target-national-player-edition","Sanwei|Target National CP-Tuned": "sanwei-target-national-cp-tuned","Sanwei|New Target National": "sanwei-new-target-national","Sanwei|Target 3rd Edition": "sanwei-target-3rd-edition","Sanwei|Gear Hyper": "sanwei-gear-hyper","Sanwei|T88-1S": "sanwei-t88-1s","Sanwei|Ghost (picos cortos)": "sanwei-ghost","Sanwei|Code (picos largos)": "sanwei-code","Palio|AK47 Blue": "palio-ak47-blue","Palio|AK47 Red": "palio-ak47-red","DHS|Gold Arc 8": "dhs-goldarc-8","DHS|Gold Arc 5": "dhs-goldarc-5","Stiga|DNA Dragon Power 52.5 / 55 / 57.5": "stiga-dna-dragon-power-52-5","Victas|V>15 Extra": "victas-v-15-extra","Victas|VS>401": "victas-vs-401","Victas|V>15 Stiff": "victas-v-15-stiff","Victas|V>15 Sticky": "victas-v-15-sticky","Victas|V>15 Sticky Soft": "victas-v-15-sticky-soft","Victas|V>20 Double Extra": "victas-v-20-double-extra","Victas|V>20 Extra": "victas-v-20-extra","Victas|V>22 Double Extra": "victas-v-22-double-extra","Victas|V>11 Extra": "victas-v-11-extra","Victas|V>01": "victas-v-01","Victas|V>01 Stiff": "victas-v-01-stiff","Victas|VENTUS Regular / Regular α": "victas-ventus-regular","Victas|VJ>07 Stiff": "victas-vj-07-stiff","Victas|Curl P1V (picos largos)": "victas-p1v","Victas|CURL P1V": "victas-p1v","Victas|CURL P2V / P3V / P3aV / P4V / P5V": "victas-p2v","Victas|VO>101 / VO>102": "victas-vo-101","Victas|VO>103": "victas-vo-103","Victas|SPECTOL S1 / S2 / S3": "victas-spectol-s1","Victas|SPINPIPS D1 / D2": "victas-spinpips-d1","Xiom|Jekyll & Hyde V47.5": "xiom-jekyll-hyde-v47-5","Butterfly|Bryce High Speed": "butterfly-bryce-highspeed","Donic|Coppa / Coppa Tenero": "donic-coppa","Donic|Desto F1 / F1 Plus": "donic-desto-f1","Donic|Desto F3 / F3 Big Slam": "donic-desto-f3","Donic|Desto F4 / Desto First / Desto Next": "donic-desto-f4","Donic|Vario / Vario Soft / Vario Big Slam": "donic-vario","Donic|Liga / Liga Plus": "donic-liga","Donic|Twingo / Twingo Plus": "donic-twingo","Tibhar|Hybrid K1 European": "tibhar-hybrid-k1-european-version","Tibhar|Nimbus Soft / Nimbus Sound": "tibhar-nimbus-soft","Tibhar|Vari Spin D.TecS": "tibhar-vari-spin-d-tec-s","Tibhar|Speedy Soft D.TecS / Speedy Soft XD": "tibhar-speedy-soft-d-tecs","729|Battle 2 (Battle II)": "729-friendship-battle-ii","729|Battle 2 Provincial (esponja azul)": "729-friendship-battle-ii-provincial","729|Battle 2 National (esponja azul)": "729-friendship-battle-ii-national","Yinhe|Mercury 2 (Mercury II)": "yinhe-mercury-ii","Sanwei|T88-I": "sanwei-t88-1"}};
+  function rmEnlace(idLoki, marca, modelo) {
+    const a = RM.loki[idLoki], b = RM.otra[marca + '|' + modelo];
+    return a && b ? 'https://rubbermetrics.com/es/compare/rubbers/' + a + '-vs-' + b : null;
+  }
+  // En computador: ventana a la derecha, 40 % del ancho (mínimo 520 px) y todo el alto. En celular: pestaña normal.
+  function rmAbrir(url, e) {
+    if (!window.matchMedia('(pointer: fine)').matches || screen.availWidth < 1000) return;
+    e.preventDefault();
+    const w = Math.max(520, Math.round(screen.availWidth * 0.4)), h = screen.availHeight - 40;
+    const x = (screen.availLeft || 0) + screen.availWidth - w, y = screen.availTop || 0;
+    const v = window.open(url, 'rubbermetrics', `popup=yes,width=${w},height=${h},left=${x},top=${y}`);
+    if (v) { try { v.opener = null; } catch (_) {} v.focus(); } else window.open(url, '_blank', 'noopener');
+  }
+  function rmBoton(url, loki, otra) {
+    const d = document.createElement('div'); d.className = 'rm-enlace';
+    const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.textContent = `Verlas enfrentadas en RubberMetrics ↗`; a.onclick = (e) => rmAbrir(url, e);
+    const n = document.createElement('small'); n.textContent = `${loki} contra ${otra}. RubberMetrics es un sitio independiente: sus notas y precios son de ellos, no de Loki.`;
+    d.append(a, n); return d;
+  }
   function pintarComparador(el) {
     const h = document.createElement('h3'); h.textContent = '¿Con qué juegas hoy?';
     const sub = document.createElement('p'); sub.className = 'sub';
@@ -2066,11 +2136,13 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
         fs.sort((a, b) => a[0].localeCompare(b[0]) || a[2].localeCompare(b[2])).forEach(([m, , mod]) => {
           // 1.14: si hay ficha técnica lado a lado (Loki vs esa marca), la etiqueta se vuelve botón que la muestra.
           const ficha = (typeof fichaLado === 'function') ? fichaLado(m, mod) : null;
-          const s = document.createElement(ficha ? 'button' : 'span'); s.className = 'comp-tag' + (ficha ? ' con-ficha' : '');
+          // 1.30: si las dos gomas están en RubberMetrics, enlace a su comparación (sitio independiente) en ventana lateral.
+          const rm = rmEnlace(p.id, m, mod);
+          const s = document.createElement(ficha || rm ? 'button' : 'span'); s.className = 'comp-tag' + (ficha || rm ? ' con-ficha' : '');
           const b = document.createElement('b'); b.textContent = m; s.append(b, ' ' + mod);
-          if (ficha) {
-            s.type = 'button'; s.setAttribute('aria-expanded', 'false'); s.title = 'Ver las dos fichas lado a lado';
-            s.onclick = () => { const abre = s.getAttribute('aria-expanded') !== 'true'; tags.querySelectorAll('.con-ficha').forEach((x) => x.setAttribute('aria-expanded', 'false')); lado.textContent = ''; if (abre) { s.setAttribute('aria-expanded', 'true'); lado.append(ficha); } };
+          if (ficha || rm) {
+            s.type = 'button'; s.setAttribute('aria-expanded', 'false'); s.title = ficha ? 'Ver las dos fichas lado a lado' : 'Verlas enfrentadas en RubberMetrics';
+            s.onclick = () => { const abre = s.getAttribute('aria-expanded') !== 'true'; tags.querySelectorAll('.con-ficha').forEach((x) => x.setAttribute('aria-expanded', 'false')); lado.textContent = ''; if (abre) { s.setAttribute('aria-expanded', 'true'); if (ficha) lado.append(ficha); if (rm) lado.append(rmBoton(rm, p.nombre.replace(/^Loki /, ''), mod)); } };
           }
           tags.append(s);
         });
@@ -2171,7 +2243,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   const vendible = (p) => p && !p.pronto && p.precio;
 
   let gSec = 'nivel', gNivel = 0, gTipoG = 'todas', gTipoM = 'todas', gSelG = null, gSelM = null, gTier = 'Todas', gTexto = '';
-  const SECCIONES = [['nivel', 'Por nivel'], ['gomas', 'Matriz de gomas'], ['maderas', 'Matriz de maderas'], ['combos', 'Por combinación'], ['comparar', 'Comparar con otra marca']];
+  const SECCIONES = [['nivel', 'Por nivel'], ['versus', 'Compara 2 gomas'], ['gomas', 'Matriz de gomas'], ['maderas', 'Matriz de maderas'], ['combos', 'Por combinación'], ['comparar', 'Comparar con otra marca']];
 
   function pintarGuia(el) {
     const h = crear('h3', null, 'Encuentra tu raqueta');
@@ -2185,7 +2257,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     });
     g.append(ul); izq.append(g);
     const der = crear('div', 'resultado');
-    ({ nivel: pintarNivel, gomas: (d) => pintarMatriz(d, 'g'), maderas: (d) => pintarMatriz(d, 'm'), combos: pintarCombos, comparar: (d) => pintarComparador(d) })[gSec](der);
+    ({ nivel: pintarNivel, gomas: (d) => pintarMatriz(d, 'g'), maderas: (d) => pintarMatriz(d, 'm'), combos: pintarCombos, versus: pintarVersus, comparar: (d) => pintarComparador(d) })[gSec](der);
     caja.append(izq, der); el.append(h, sub, caja);
   }
   function repintarGuia() { const y = panel.scrollTop; panel.textContent = ''; pintarGuia(panel); panel.scrollTop = gSec === 'comparar' ? 0 : y; }
@@ -3097,6 +3169,298 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     fotoFondo.classList.toggle('si', !!src);
   }
   function abrirGuia(sec, boton) { gSec = sec; abierto = null; abrirPanel('guia', boton || guiaBtn, pintarGuia); }
+  // ---- 1.30 (2026-12-09) «Compara 2 gomas»: raqueta 3D que gira con las dos gomas encima + telaraña + vuelo de la bola sobre la mesa ----
+  // Idea vista en rubbermetrics.com (pedido del usuario); hecho a nuestra manera con NUESTROS datos.
+  // Cifras: SOLO de fábrica Loki (catálogo 2026, escala 1-15). La curva y el ángulo de salida son una SIMULACIÓN orientativa:
+  // física de la bola (gravedad, aire, efecto Magnus y bote) con salida y giro calculados de esas cifras. No es una medición.
+  const VS_DUR = { 'Blanda': 6, 'Media': 9, 'Dura': 12, 'Muy dura': 14 };
+  const vsDureza = (t) => { const xs = String(t || '').split(',').map((x) => VS_DUR[x.trim()]).filter(Boolean); return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 9; };
+  const VS_TIRO = { tensor: 1, hibrida: 0.4, pegajosa: -0.6, picos: -1.2 };
+  const vsTiro = (g) => (VS_TIRO[g.g] || 0) + (9 - vsDureza(g.dureza)) * 0.15;   // grados de más (+) o de menos (-) frente a una goma media
+  const vsGomas = () => GUIA.gomas.filter((g) => prodDe(g.id));
+  const vsMaderas = () => GUIA.maderas.filter((m) => MADERA3D[m.id] && prodDe(m.id));
+  let vsA = 'goma-rxton9', vsB = 'goma-arthur-europe', vsM = 'c-042', vsEf = 0.7, vsFu = 0.55, vsLento = false, vsPausa = false;
+  const vsCorto = (id) => (prodDe(id)?.nombre || SPEC[id]?.uk || id).replace(/^(Goma|Madera)\s+/, '').replace(/^Loki\s+/, '');
+  const VS_COL = { a: '#ff5a5f', b: '#4fc3f7' };
+
+  // ---------- Raqueta 3D: la madera elegida + goma A (roja, derecho) y goma B (negra, revés) con su nombre impreso ----------
+  function vsRecortar(pts, yc) {   // deja la parte de la silueta por encima del mango (y de la foto <= yc)
+    const out = [];
+    for (let i = 0; i < pts.length; i++) {
+      const P = pts[i], Q = pts[(i + 1) % pts.length], pin = P[1] <= yc, qin = Q[1] <= yc;
+      if (pin) out.push(P);
+      if (pin !== qin) { const k = (yc - P[1]) / (Q[1] - P[1]); out.push([P[0] + k * (Q[0] - P[0]), yc]); }
+    }
+    return out;
+  }
+  function vsTexGoma(color, nombre, ancho, alto) {
+    const c = document.createElement('canvas'); c.width = 512; c.height = Math.round(512 * alto / ancho); const g = c.getContext('2d'), w = c.width, h = c.height;
+    g.fillStyle = color; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 9000; i++) { const v = Math.random() < 0.5 ? 0 : 255; g.fillStyle = `rgba(${v},${v},${v},0.035)`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }   // grano de la lámina
+    // Logo cerca del mango, como en una goma de verdad.
+    g.textAlign = 'center'; g.fillStyle = 'rgba(255,255,255,0.92)';
+    g.font = `900 ${Math.round(w * 0.15)}px Arial Black, Arial, sans-serif`; g.fillText('LOKI', w / 2, h * 0.86);
+    g.fillStyle = 'rgba(255,214,120,0.95)'; g.font = `700 ${Math.round(w * 0.062)}px Arial, sans-serif`;
+    g.fillText(nombre.toUpperCase().slice(0, 26), w / 2, h * 0.925);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+  }
+  function vsRaqueta(idM, idA, idB) {
+    const fuera = maderaEnMano(idM), interior = fuera.children[0].children[0];
+    const D = MADERA3D[idM], sc = D.s, W = D.W, H = D.H, t = D.grosor, gg = 2.1;
+    const yc = Math.min(...D.mango.map((q) => q[1]));
+    const pts = vsRecortar(D.borde, yc).map(([x, y]) => [(x - W / 2) * sc, (H / 2 - y) * sc]);
+    const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), w = x1 - x0, h = y1 - y0;
+    const forma = new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y)));
+    const esponja = new THREE.MeshStandardMaterial({ color: 0xe2bf6a, roughness: 0.9 });
+    [[1, idA, '#c8161d'], [-1, idB, '#151515']].forEach(([lado, id, color]) => {
+      const geo = new THREE.ExtrudeGeometry(forma, { depth: gg - 0.3, bevelEnabled: true, bevelThickness: 0.15, bevelSize: 0.15, bevelOffset: -0.15, bevelSegments: 1, curveSegments: 4 });
+      separarTapas(geo); geo.translate(0, 0, -(gg - 0.3) / 2);
+      const tex = vsTexGoma(color, vsCorto(id), w, h);
+      // La cara de atrás se ve desde el otro lado: la textura va al espejo para que el nombre se lea.
+      tex.repeat.set(lado / w, 1 / h); tex.offset.set(lado > 0 ? -x0 / w : x1 / w, -y0 / h);
+      const lamina = new THREE.MeshPhysicalMaterial({ map: tex, roughness: 0.48, clearcoat: 0.3, clearcoatRoughness: 0.45, sheen: 0.5, sheenRoughness: 0.5, sheenColor: new THREE.Color(0x333333) });
+      const m = new THREE.Mesh(geo, lado > 0 ? [esponja, esponja, lamina] : [lamina, esponja, esponja]);
+      m.position.z = lado * (t / 2 + gg / 2 + 0.05); interior.add(m);
+    });
+    return fuera;
+  }
+
+  // Motor pequeño para cada lienzo: se apaga solo cuando el lienzo sale de la página (se cierra el panel o se cambia de sección).
+  function vsMotor(lienzo, alto, montar) {
+    const r = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true, alpha: true });
+    r.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 600 ? 1.5 : 2)); r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.NeutralToneMapping;
+    const escena = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, 0.01, 30);
+    const m = { r, escena, cam, cuadro: null, girar: { y: 0, x: 0, arr: null } };
+    let anchoAntes = 0;
+    const ajustar = () => { const w = Math.round(lienzo.clientWidth || 300); if (Math.abs(w - anchoAntes) < 2) return; anchoAntes = w; const hh = Math.round(w * alto); r.setSize(w, hh, false); cam.aspect = w / hh; cam.updateProjectionMatrix(); };
+    ajustar(); const ro = new ResizeObserver(ajustar); ro.observe(lienzo);
+    lienzo.addEventListener('pointerdown', (e) => { m.girar.arr = [e.clientX, e.clientY]; lienzo.setPointerCapture(e.pointerId); });
+    lienzo.addEventListener('pointermove', (e) => { if (!m.girar.arr) return; m.girar.y += (e.clientX - m.girar.arr[0]) * 0.01; m.girar.x += (e.clientY - m.girar.arr[1]) * 0.006; m.girar.x = Math.max(-0.9, Math.min(0.9, m.girar.x)); m.girar.arr = [e.clientX, e.clientY]; });
+    const soltar = () => { m.girar.arr = null; }; lienzo.addEventListener('pointerup', soltar); lienzo.addEventListener('pointercancel', soltar);
+    montar(m);
+    let antes = performance.now();
+    const paso = (ahora) => {
+      if (!lienzo.isConnected) { ro.disconnect(); r.dispose(); r.forceContextLoss(); return; }
+      const dt = Math.min(0.05, (ahora - antes) / 1000); antes = ahora;
+      if (m.cuadro) m.cuadro(dt); r.render(escena, cam); requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+    return m;
+  }
+  function vsLuces(m, conEntorno = true) {
+    m.escena.add(new THREE.HemisphereLight(0xfff8ee, 0x3a3836, 0.6));
+    const l = new THREE.DirectionalLight(0xffffff, 2.2); l.position.set(-0.7, 0.9, 1.3); m.escena.add(l);
+    const b = new THREE.DirectionalLight(0xfff1e0, 2.0); b.position.set(1.0, 0.35, -1.1); m.escena.add(b);
+    if (!conEntorno) return;
+    const pm = new THREE.PMREMGenerator(m.r);
+    new THREE.TextureLoader().load('tex2/decor_shop_1k.jpg', (t) => { t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace; m.escena.environment = pm.fromEquirectangular(t).texture; t.dispose(); });
+  }
+
+  // ---------- Vuelo de la bola: física sencilla y honesta ----------
+  function vsVuelo(g, alfa, tiro) {
+    const r = 0.02, m = 0.0027, A = Math.PI * r * r, rho = 1.2, dt = 0.0005;
+    const v0 = (8 + 14 * vsFu * (0.55 + 0.45 * Math.max(0, vsEf))) * (0.88 + 0.01 * g.v) * (1 - 0.3 * Math.max(0, -vsEf));   // sin topspin no se puede pegar tan duro; el cortado sale más lento                 // m/s: fuerza del golpe x velocidad de la goma
+    let w = vsEf * (350 + 25 * g.e) * (1 - 0.35 * vsFu);              // rad/s (+ topspin, - cortado): efecto de la goma
+    const th = (alfa + (tiro == null ? vsTiro(g) : tiro)) * Math.PI / 180;
+    let x = vsEf < 0 ? -0.25 : -0.5, y = vsEf < 0 ? 0.22 : 0.35, vx = v0 * Math.cos(th), vy = v0 * Math.sin(th), t = 0, sig = 0;
+    const pts = [[x, y, 0]]; let bote = null, red = false, sobreRed = null, botes = 0, cae = false;
+    while (t < 2.2) {
+      const sp = Math.max(0.1, Math.hypot(vx, vy)), S = r * Math.abs(w) / sp;
+      const kd = 0.5 * rho * (0.4 + 0.1 * Math.min(1, S)) * A * sp / m, km = 0.5 * rho * Math.min(0.4, S) * A * sp * sp / m * Math.sign(w);
+      vx += (-kd * vx + km * vy / sp) * dt; vy += (-9.81 - kd * vy - km * vx / sp) * dt;
+      const xa = x; x += vx * dt; y += vy * dt; w *= 1 - 0.15 * dt; t += dt;
+      if (xa < 1.37 && x >= 1.37 && sobreRed == null && !red) {
+        if (y < 0.1525 + r && y > -0.01) { red = true; x = 1.37 - r; vx = -0.15 * vx; } else sobreRed = y;
+      }
+      if (y <= r && vy < 0 && x >= 0 && x <= 2.74 && !cae) {
+        y = r; vy = -0.88 * vy; vx = (3 * vx + 2 * r * w) / 5; w = vx / r * 0.6; botes++;
+        if (botes === 1) bote = x;
+      }
+      if (y <= r && (x < 0 || x > 2.74)) cae = true;
+      if (t >= sig) { pts.push([x, y, t]); sig += 0.004; }
+      if (y < -0.76 || x > 4.6 || x < -1) break;
+    }
+    return { pts, v0, bote, red, sobreRed, w0: vsEf * (350 + 25 * g.e) * (1 - 0.35 * vsFu) };
+  }
+  // El mismo golpe para las dos: el ángulo de la raqueta se busca para que una goma MEDIA bote a unos 30 cm del final de la mesa (así se ve mejor quién pasa más alto, quién se va larga).
+  function vsAngulo() {
+    const media = { v: 12.2, e: 11.3 };
+    let lo = -25, hi = 50;
+    for (let i = 0; i < 28; i++) {
+      const a = (lo + hi) / 2, s = vsVuelo(media, a, 0);
+      if (s.red || s.bote == null && (s.sobreRed == null) || (s.bote != null && s.bote < 2.45)) lo = a; else hi = a;
+    }
+    return hi;   // hi siempre es un golpe que pasa la red (el borde exacto podría rozarla)
+  }
+  function vsResultado(s) {
+    if (s.red) return 'Toca la red';
+    if (s.bote == null) return 'Se va larga (no bota en la mesa)';
+    if (s.bote < 1.37) return 'Bota en tu lado (falta)';
+    return `Pasa ${num(Math.max(0, (s.sobreRed - 0.1525) * 100).toFixed(0))} cm sobre la red · bota a ${num(((2.74 - s.bote) * 100).toFixed(0))} cm del final`;
+  }
+
+  function vsMesa(m) {
+    vsLuces(m, false);
+    const mesa = new THREE.Mesh(new THREE.BoxGeometry(2.74, 0.03, 1.525), new THREE.MeshStandardMaterial({ color: 0x14457f, roughness: 0.9 }));
+    mesa.position.set(1.37, -0.015, 0); m.escena.add(mesa);
+    const blanco = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    const linea = (w, d, x, z) => { const l = new THREE.Mesh(new THREE.BoxGeometry(w, 0.002, d), blanco); l.position.set(x, 0.001, z); m.escena.add(l); };
+    linea(2.74, 0.02, 1.37, 0.752); linea(2.74, 0.02, 1.37, -0.752); linea(0.02, 1.525, 0.01, 0); linea(0.02, 1.525, 2.73, 0); linea(2.74, 0.003, 1.37, 0);
+    const red = new THREE.Mesh(new THREE.PlaneGeometry(1.83, 0.1525), new THREE.MeshStandardMaterial({ color: 0x222222, transparent: true, opacity: 0.55, side: THREE.DoubleSide }));
+    red.rotation.y = Math.PI / 2; red.position.set(1.37, 0.0763, 0); m.escena.add(red);
+    const cinta = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.012, 1.83), blanco); cinta.position.set(1.37, 0.147, 0); m.escena.add(cinta);
+    const piso = new THREE.GridHelper(8, 32, 0x2a2d35, 0x1f2128); piso.position.set(1.37, -0.76, 0); m.escena.add(piso);
+    m.cam.fov = 32; m.cam.updateProjectionMatrix();
+    m.objs = { a: null, b: null };
+  }
+  function vsTrazo(m, s, col, z) {
+    const g = new THREE.Group();
+    const v = s.pts.map(([x, y]) => new THREE.Vector3(x, y, z));
+    const L = [0]; for (let i = 1; i < v.length; i++) L.push(L[i - 1] + v[i].distanceTo(v[i - 1]));
+    const curva = new THREE.CatmullRomCurve3(v), seg = Math.max(8, Math.min(400, v.length));
+    const tubo = new THREE.Mesh(new THREE.TubeGeometry(curva, seg, 0.007, 6, false), new THREE.MeshBasicMaterial({ color: col }));
+    const bola = new THREE.Mesh(new THREE.SphereGeometry(0.02, 20, 14), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: new THREE.Color(col), emissiveIntensity: 0.35, roughness: 0.4 }));
+    g.add(tubo, bola);
+    if (s.bote != null) { const aro = new THREE.Mesh(new THREE.RingGeometry(0.03, 0.045, 28), new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide })); aro.rotation.x = -Math.PI / 2; aro.position.set(s.bote, 0.003, z); g.add(aro); }
+    m.escena.add(g);
+    return { g, s, L, seg, tubo, bola, fin: s.pts[s.pts.length - 1][2] };
+  }
+
+  // ---------- Telaraña de las dos gomas ----------
+  const VS_EJES = ['Velocidad', 'Efecto', 'Control', 'Pegajosidad', 'Dureza'];
+  const vsValores = (g) => [g.v, g.e, g.c, PEGA[g.g] ? PEGA[g.g][0] : 7, vsDureza(g.dureza)];
+  function vsRadar(ga, gb) {
+    const W = 300, C = 150, R = 104, s = svgEl('svg', { viewBox: `0 0 ${W} ${W}`, class: 'gx-radar', role: 'img' });
+    const pt = (i, v) => { const a = -Math.PI / 2 + i * 2 * Math.PI / VS_EJES.length; return [C + Math.cos(a) * R * v / 15, C + Math.sin(a) * R * v / 15]; };
+    [5, 10, 15].forEach((v) => s.append(svgEl('polygon', { points: VS_EJES.map((_, i) => pt(i, v).join(',')).join(' '), class: 'gx-red' })));
+    VS_EJES.forEach((n, i) => {
+      const [x, y] = pt(i, 15); s.append(svgEl('line', { x1: C, y1: C, x2: x, y2: y, class: 'gx-red' }));
+      const [lx, ly] = pt(i, 18.6); const t = svgEl('text', { x: lx, y: ly + 4, 'text-anchor': Math.abs(lx - C) < 8 ? 'middle' : lx < C ? 'end' : 'start', class: 'gx-eje' }); t.textContent = n; s.append(t);
+    });
+    [[ga, 'vs-pa'], [gb, 'vs-pb']].forEach(([g, cls]) => s.append(svgEl('polygon', { points: vsValores(g).map((x, i) => pt(i, x).join(',')).join(' '), class: cls })));
+    s.setAttribute('aria-label', `Telaraña: ${vsCorto(ga.id)} contra ${vsCorto(gb.id)}`);
+    return s;
+  }
+  function vsBarras(ga, gb) {
+    const caja = crear('div', 'vs-barras');
+    const filas = VS_EJES.map((n, i) => [n, vsValores(ga)[i], vsValores(gb)[i], i === 3 ? (x) => (x >= 13 ? 'Alta' : x >= 9 ? 'Media' : x >= 4 ? 'Baja' : '—') : i === 4 ? (x) => (x >= 13 ? 'Muy dura' : x >= 11 ? 'Dura' : x >= 8 ? 'Media' : 'Blanda') : (x) => num(x)]);
+    filas.push(['Ángulo de salida*', 8 + vsTiro(ga), 8 + vsTiro(gb), (x) => (x >= 9.5 ? 'Alto' : x >= 7 ? 'Medio' : 'Bajo')]);
+    filas.forEach(([n, a, b, txt]) => {
+      const f = crear('div', 'vs-fila'); f.append(crear('span', 'vs-n', n));
+      [[a, 'a'], [b, 'b']].forEach(([v, k]) => {
+        const l = crear('div', 'vs-l'); const barra = crear('i', 'vs-bar vs-' + k); barra.style.width = Math.max(4, Math.min(100, v / 15 * 100)) + '%';
+        const pista = crear('span', 'vs-pista'); pista.append(barra); l.append(pista, crear('b', null, txt(v))); f.append(l);
+      });
+      caja.append(f);
+    });
+    return caja;
+  }
+  function vsResumen(ga, gb) {
+    const ul = crear('ul', 'vs-res'), A = vsCorto(ga.id), B = vsCorto(gb.id);
+    [['v', 'más rápida'], ['e', 'con más efecto'], ['c', 'con más control']].forEach(([k, txt]) => {
+      const d = ga[k] - gb[k];
+      ul.append(crear('li', null, Math.abs(d) < 0.25 ? `${txt[0].toUpperCase() + txt.slice(1)}: las dos iguales (${num(ga[k])}).` : `${d > 0 ? A : B} es ${txt} (${num(Math.max(ga[k], gb[k]))} contra ${num(Math.min(ga[k], gb[k]))}).`));
+    });
+    return ul;
+  }
+
+  // ---------- La sección ----------
+  function pintarVersus(el) {
+    const gomas = vsGomas(), maderas = vsMaderas();
+    if (!gomas.find((g) => g.id === vsA)) vsA = gomas[0].id;
+    if (!gomas.find((g) => g.id === vsB)) vsB = gomas[1].id;
+    if (!maderas.find((m) => m.id === vsM)) vsM = maderas[0].id;
+    el.append(crear('p', 'gx-texto', 'Elige dos gomas y una madera: mira la raqueta armada, sus cifras de fábrica una al lado de la otra y cómo vuela la bola de cada una sobre la mesa.'));
+    const fila = crear('div', 'vs-elige');
+    const selector = (txt, lista, actual, cls, alCambiar) => {
+      const l = crear('label', 'vs-sel ' + cls); l.append(crear('span', null, txt));
+      const s = document.createElement('select'); lista.forEach((g) => { const o = new Option(vsCorto(g.id), g.id); o.selected = g.id === actual; s.append(o); });
+      s.onchange = () => alCambiar(s.value); l.append(s); return l;
+    };
+    const cuerpo = crear('div', 'vs-cuerpo');
+    fila.append(
+      selector('Goma A · derecho (roja)', gomas, vsA, 'vs-sa', (v) => { vsA = v; pintarCuerpo(); }),
+      selector('Goma B · revés (negra)', gomas, vsB, 'vs-sb', (v) => { vsB = v; pintarCuerpo(); }),
+      selector('Madera', maderas, vsM, 'vs-sm', (v) => { vsM = v; pintarCuerpo(); }));
+    el.append(fila, cuerpo);
+    function pintarCuerpo() {
+      cuerpo.textContent = '';
+      const ga = SPEC[vsA], gb = SPEC[vsB];
+      const arriba = crear('div', 'vs-grid');
+      // Raqueta
+      const cRq = crear('div', 'vs-card vs-rq'); const lz1 = crear('canvas'); lz1.setAttribute('role', 'img');
+      lz1.setAttribute('aria-label', `Raqueta en 3D: ${vsCorto(vsM)} con ${vsCorto(vsA)} roja y ${vsCorto(vsB)} negra. Arrastra para girarla.`);
+      cRq.append(lz1, crear('p', 'vs-pie', 'Arrastra para girarla · roja = ' + vsCorto(vsA) + ' · negra = ' + vsCorto(vsB)));
+      // Telaraña
+      const cRad = crear('div', 'vs-card'); const ley = crear('p', 'vs-ley');
+      ley.append(Object.assign(crear('span', 'vs-ka'), { textContent: vsCorto(vsA) }), Object.assign(crear('span', 'vs-kb'), { textContent: vsCorto(vsB) }));
+      cRad.append(crear('h4', null, 'Comparación de cifras'), ley, vsRadar(ga, gb), vsBarras(ga, gb), vsResumen(ga, gb));
+      arriba.append(cRq, cRad);
+      // Vuelo
+      const cVu = crear('div', 'vs-card vs-vuelo'); cVu.append(crear('h4', null, 'Así vuela la bola'));
+      const marco = crear('div', 'vs-marco'); const lz2 = crear('canvas'); lz2.setAttribute('role', 'img');
+      const vmax = crear('div', 'vs-vmax'); marco.append(lz2, vmax);
+      const ctrl = crear('div', 'vs-ctrl');
+      const pausa = crear('button', 'vs-btn', vsPausa ? '▶ Seguir' : '⏸ Pausa'); pausa.type = 'button';
+      pausa.onclick = () => { vsPausa = !vsPausa; pausa.textContent = vsPausa ? '▶ Seguir' : '⏸ Pausa'; };
+      const lento = crear('button', 'vs-btn', 'Cámara lenta'); lento.type = 'button'; lento.setAttribute('aria-pressed', String(vsLento));
+      lento.onclick = () => { vsLento = !vsLento; lento.setAttribute('aria-pressed', String(vsLento)); };
+      const efectos = crear('div', 'vs-chips'); const ef = document.createElement('input'), fu = document.createElement('input');
+      // Cada golpe trae su fuerza típica: corte suave, golpe plano medio, topspin con más brazo.
+      [['Cortado', -0.7, 0.15], ['Plano', 0, 0.4], ['Topspin', 0.7, 0.55]].forEach(([n, v, f]) => { const b = crear('button', 'vs-btn', n); b.type = 'button'; b.onclick = () => { vsEf = v; vsFu = f; ef.value = v; fu.value = f; simular(); }; efectos.append(b); });
+      const rango = (txt, izq, der, input, valor, min, max, alCambiar) => {
+        const l = crear('label', 'vs-rango'); l.append(crear('span', null, txt));
+        Object.assign(input, { type: 'range', min, max, step: 0.05, value: valor }); input.oninput = () => alCambiar(+input.value);
+        const fila2 = crear('span', 'vs-extremos'); fila2.append(crear('small', null, izq), input, crear('small', null, der)); l.append(fila2); return l;
+      };
+      ctrl.append(efectos, rango('Efecto del golpe', 'Cortado', 'Topspin', ef, vsEf, -1, 1, (v) => { vsEf = v; simular(); }),
+        rango('Fuerza del golpe', 'Loop suave', 'Remate', fu, vsFu, 0, 1, (v) => { vsFu = v; simular(); }), pausa, lento);
+      const res = crear('div', 'vs-resul'); res.setAttribute('aria-live', 'polite');
+      cVu.append(marco, ctrl, res, crear('p', 'gx-nota', '* El mismo golpe para las dos gomas. Cifras de fábrica Loki (catálogo 2026, escala 1–15). La curva y el ángulo de salida son una simulación orientativa calculada con esas cifras (gravedad, aire, efecto y bote), no una medición de laboratorio.'));
+      const ir = crear('div', 'vs-ir');
+      [vsA, vsB, vsM].forEach((id) => { const p = prodDe(id); if (!p) return; const b = crear('button', 'vs-btn', 'Ver ' + vsCorto(id)); b.type = 'button'; b.onclick = () => irAProducto(p); ir.append(b); });
+      cuerpo.append(arriba, cVu, ir);
+
+      vsMotor(lz1, 1.0, (m) => {
+        vsLuces(m); m.cam.position.set(0, 0, 0.72);
+        const rq = vsRaqueta(vsM, vsA, vsB); m.escena.add(rq);
+        let auto = 0.3;
+        m.cuadro = (dt) => { if (!m.girar.arr) m.girar.y += dt * 0.55; rq.rotation.set(0.12 + m.girar.x, m.girar.y + auto, 0.05); };
+      });
+      let mot = null;
+      function simular() {
+        if (!mot) return;
+        const alfa = vsAngulo(), sa = vsVuelo(ga, alfa), sb = vsVuelo(gb, alfa);
+        ['a', 'b'].forEach((k) => { if (mot.objs[k]) { mot.escena.remove(mot.objs[k].g); mot.objs[k].g.traverse((o) => { o.geometry?.dispose(); }); } });
+        mot.objs.a = vsTrazo(mot, sa, VS_COL.a, -0.18); mot.objs.b = vsTrazo(mot, sb, VS_COL.b, 0.18); mot.t = 0;
+        vmax.textContent = '';
+        [[sa, 'a', vsA], [sb, 'b', vsB]].forEach(([s, k, id]) => { const p = crear('p', 'vs-v' + k); p.append(crear('span', null, vsCorto(id)), crear('b', null, num((s.v0 * 3.6).toFixed(1)) + ' km/h')); vmax.append(p); });
+        res.textContent = '';
+        [[sa, 'a', vsA], [sb, 'b', vsB]].forEach(([s, k, id]) => { const p = crear('p', 'vs-r' + k); p.append(crear('b', null, vsCorto(id) + ': '), document.createTextNode(vsResultado(s))); res.append(p); });
+        lz2.setAttribute('aria-label', `Vuelo de la bola sobre la mesa. ${vsCorto(vsA)}: ${vsResultado(sa)}. ${vsCorto(vsB)}: ${vsResultado(sb)}.`);
+      }
+      vsMotor(lz2, 0.56, (m) => {
+        vsMesa(m); mot = m; m.t = 0; m.girar.y = 0;
+        m.cuadro = (dt) => {
+          const yaw = -0.55 + m.girar.y * 0.6, alt = 0.38 + m.girar.x * 0.5;
+          m.cam.position.set(1.1 + Math.sin(yaw) * 3.6, 0.25 + alt * 2.4, Math.cos(yaw) * 3.6); m.cam.lookAt(1.05, 0.08, 0);
+          if (!m.objs.a) return;
+          if (!vsPausa) m.t += dt * (vsLento ? 0.25 : 1);
+          const fin = Math.max(m.objs.a.fin, m.objs.b.fin);
+          if (m.t > fin + 0.9) m.t = 0;
+          ['a', 'b'].forEach((k) => {
+            const o = m.objs[k], P = o.s.pts; let i = 0; while (i < P.length - 1 && P[i + 1][2] <= m.t) i++;
+            const [x, y] = P[i]; o.bola.position.set(x, y, k === 'a' ? -0.18 : 0.18);
+            const frac = o.L[i] / (o.L[o.L.length - 1] || 1); o.tubo.geometry.setDrawRange(0, Math.ceil(frac * o.seg) * 36);
+          });
+        };
+        simular();
+      });
+    }
+    pintarCuerpo();
+  }
+
 
   // Barra inferior del celular.
   document.querySelectorAll('[data-dock]').forEach((b) => b.addEventListener('click', () => {
