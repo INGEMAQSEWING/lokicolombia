@@ -883,6 +883,15 @@
   .cat-pdf span { font-size: .85rem; opacity: .85; line-height: 1.35; } .cat-pdf-b { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
   .cat-pdf-b a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; background: #d71920; color: #fff; font-weight: 700; font-size: .85rem; text-decoration: none; }
   .cat-pdf-b a + a { background: transparent; color: inherit; border: 1px solid currentColor; }
+  .pd-cat { background: #f3efe8; color: #16171b; border-color: rgba(0,0,0,.18); transition: transform .12s ease; } .pd-cat:active { transform: scale(.97); }
+  @media (min-width: 761px) and (max-width: 1100px) { .pd-barra { flex-direction: row; align-items: center; } }
+  .cl-slide.banner { position: relative; }
+  .cl-ban-cat { position: absolute; left: 16px; bottom: 54px; z-index: 2; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.7); background: rgba(255,255,255,.94); color: #16171b; font: 700 .85rem var(--cuerpo); cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.25); transition: transform .12s ease; }
+  .cl-ban-cat:active { transform: scale(.97); }
+  @media (max-width: 760px) { .cl-ban-cat { left: 8px; right: 8px; bottom: 34px; font-size: .78rem; } }
+  .cat-linea { margin: 10px 0 0; font-size: .85rem; opacity: .95; } .cat-linea button { background: none; border: 0; padding: 4px 0; color: #ffc25e; font: 700 .85rem var(--cuerpo); text-decoration: underline; cursor: pointer; }
+  .m-guias .g-cat { grid-column: 1 / -1; background: #fff !important; color: #16171b !important; border: 1px solid #d8d4cc !important; min-height: 56px; }
+  .chip-cat { background: #f3efe8 !important; color: #16171b !important; font-weight: 700 !important; }
 </style>
 
 <canvas id="tienda" aria-label="Tienda de tenis de mesa en 3D a escala real, con estantes de gomas, maderas, raquetas y pegantes"></canvas>
@@ -924,7 +933,7 @@
   <button type="button" class="ayuda-btn" id="ayudaBtn" aria-expanded="false">Ayúdame a elegir</button>
 </div>
 <div class="aviso-vista cristal" id="avisoVista" role="status" hidden>La vista clásica (tienda normal con fotos y cuadrícula) está en construcción. Muy pronto podrás elegirla aquí.</div>
-<span class="version">Web 1.25 · catálogo PDF</span>
+<span class="version">Web 1.26</span>
 <div class="cargando" id="cargando">Abriendo la tienda…</div>
 <main id="clasica" aria-label="Vista clásica de la tienda"></main>
 <dialog id="clDetalle" aria-label="Ficha del producto"></dialog>
@@ -990,7 +999,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   const PRODUCTOS = [...GOMAS, ...MADERAS, ...RAQUETAS, ...PEGANTES, ...CATALOGO].filter((p) => p.id !== 'goma-rxton9-ljk');
 
   // 1.18: precios SOLO para distribuidores (cifrados). Público: listado + cotizar.
-  const PRIV = {"n": 250000, "d": [{"s": "sPRpiOlaM+hMinlYgKeRHw==", "i": "PVAt4bt1cZZ0WHB8", "c": "/DEyYDa3fRJajS4JmHpeFiUWzH7XAoUMOkWhKrgcaFtKcViXUNlWrksJvZ/T4hE8vJ2vOQAA2uXWh+Uge6B55RyelfBc2+EmJGXxl36h8VfIPiaIedC3pQO/"}], "i": "Oxnl/JIDzSGYw8JW", "c": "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"};
+  const PRIV = {"n": 250000, "d": [{"s": "SEh9qwyk2nq26Np0G+5jIA==", "i": "bv0DP2F8fIYUYqCI", "c": "E13rZe4Z0VBSUMks21PfAP0yD4kYckSbQhEYu2O2Bn1v3jZL4mvZtkcbcQt5VQT/2QoTRkW9xcjqC26Zp9YsespzXMzShLwvONw9YJZESoBjG87myll2XF6O"}], "i": "4Q2lAxDebtuAYrqN", "c": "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"};
   const RANGO = {"goma-rxton1": 1, "goma-rxton1-pro": 3, "goma-rxton1-train": 1, "goma-rxton3-pink": 3, "goma-rxton3-blue": 3, "goma-kirin-k1": 4, "goma-kirin-lp": 9, "goma-kirin-mp": 9, "goma-kirin-sp": 9, "goma-telson100": 12, "goma-telson-speed": 12, "goma-telson-germany": 12, "goma-rxton9-ljk": 15, "goma-rxton9-player": 16, "goma-rxton3": 5, "goma-rxton3-pro": 6, "goma-rxton5": 5, "goma-rxton5-neo": 9, "goma-rxton5-pro": 9, "goma-rxton7": 12, "goma-rxton9": 13, "goma-kirin-k3": 7, "goma-kirin-k5": 8, "goma-arthur-asia": 12, "goma-arthur-europe": 12, "goma-arthur-diamond": 12, "madera-kirin-k1": 1, "madera-kirin-k1-carbon": 7, "madera-rxton1-carbon": 3, "madera-rxton9-pro": 14, "raqueta-r2star": 11, "pegante-booster": 10, "c-016": 8, "c-037": 14, "c-053": 18, "c-078": 13, "c-r9cn": 17, "c-110": 11, "c-111": 0, "c-112": 2}, RANGO_100K = 12;
   const normCodigo = (c) => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   const deB64 = (t) => Uint8Array.from(atob(t), (ch) => ch.charCodeAt(0));
@@ -1960,12 +1969,14 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   const buscar = document.getElementById('buscar');
   const CAT_URL = /lokicolombia\.com$|^localhost$|^127\.0\.0\.1$/.test(location.hostname) ? 'catalogo/' : 'https://lokicolombia.com/beta1/catalogo/';
   function cajaCatalogo() {
-    const d = crear('div', 'cat-pdf'); d.append(crear('strong', null, '📄 Catálogo de equivalencias'), crear('span', null, 'Todas las gomas y maderas Loki con su equivalente en Butterfly, Donic, Yasaka, Victas, Stiga, Tibhar, Joola y Andro.'));
+    const d = crear('div', 'cat-pdf'); d.append(crear('strong', null, '📄 ¿Juegas con Butterfly, Donic o Yasaka? Mira tu Loki'), crear('span', null, 'Catálogo de equivalencias gratis: todas las gomas y maderas Loki con su equivalente en Butterfly, Donic, Yasaka, Victas, Stiga, Tibhar, Joola y Andro. Se abre en otra pestaña.'));
     const fila = crear('div', 'cat-pdf-b'); const movil = window.innerWidth <= 760;
     const a = (t, f) => { const x = document.createElement('a'); x.href = CAT_URL + f; x.target = '_blank'; x.rel = 'noopener'; if (CAT_URL === 'catalogo/') x.setAttribute('download', ''); x.textContent = t; return x; };
-    const ac = a('Descargar para celular', 'catalogo-equivalencias-celular.pdf'), a4 = a('Descargar para imprimir (A4)', 'catalogo-equivalencias-A4.pdf');
+    const ac = a('Para celular · PDF 2,4 MB', 'catalogo-equivalencias-celular.pdf'), a4 = a('A4 para imprimir · PDF 2,5 MB', 'catalogo-equivalencias-A4.pdf');
     if (movil) fila.append(ac, a4); else fila.append(a4, ac); d.append(fila); return d;
   }
+  function verCatalogo(boton) { if (abierto === 'catalogo') { cerrarPanel(); return; } abierto = null; abrirPanel('catalogo', boton || null, (el) => el.append(cajaCatalogo())); }
+  function lineaCatalogo() { const p = crear('p', 'cat-linea', '¿Quieres la tabla completa? '); const b = crear('button', null, '📄 Descargar catálogo (PDF)'); b.type = 'button'; b.onclick = () => verCatalogo(); p.append(b); return p; }
   function pintarBusqueda(q) {
     return (el) => {
       const h = document.createElement('h3'); h.textContent = 'Buscar';
@@ -1976,7 +1987,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
       res.slice(0, 12).forEach((p) => ul.append(filaProducto(p)));
       const eqs = q ? buscarEquiv(q) : []; if (q) sub.textContent = `${res.length} producto${res.length === 1 ? '' : 's'} Loki y ${eqs.length} equivalente${eqs.length === 1 ? '' : 's'} de otras marcas para «${q}»`; else sub.textContent = 'Escribe un producto Loki (rxton, kirin…) o el de otra marca con el que juegas hoy (Hurricane 3, Tenergy, Viscaria…) y te muestro su equivalente Loki.';
       el.append(h, sub, ul);
-      if (eqs.length) { el.append(crear('h4', 'eq-h', 'Tu equivalente en Loki')); el.append(listaEquiv(eqs, q)); } if (!q || (!res.length && !eqs.length)) el.append(cajaCatalogo()); if (q && !res.length && !eqs.length) el.append(crear('p', 'vacio', `No encontré «${q}». Prueba con otra palabra o solo con la marca (Butterfly, DHS, Tibhar, Yasaka…).`));
+      if (eqs.length) { el.append(crear('h4', 'eq-h', 'Tu equivalente en Loki')); el.append(listaEquiv(eqs, q)); el.append(lineaCatalogo()); } if (!q || (!res.length && !eqs.length)) el.append(cajaCatalogo()); if (q && !res.length && !eqs.length) el.append(crear('p', 'vacio', `No encontré «${q}». Prueba con otra palabra o solo con la marca (Butterfly, DHS, Tibhar, Yasaka…).`));
       if (window.innerWidth <= 760) {
         const inp = document.createElement('input'); inp.type = 'search'; inp.value = q; inp.placeholder = 'Escribe tu goma o madera de otra marca…'; inp.setAttribute('aria-label', 'Buscar producto');
         inp.className = 'busca-movil'; Object.assign(inp.style, { width: '100%', minHeight: '44px', borderRadius: '12px', border: '1px solid rgba(255,255,255,.2)', background: 'rgba(255,255,255,.08)', color: 'inherit', padding: '0 12px', margin: '0 0 10px', font: '500 1rem Barlow, sans-serif' });
@@ -2913,7 +2924,9 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   const barra = hz('div', 'pd-barra');
   const btnLista = hz('button', 'pd-btn'); btnLista.type = 'button';
   const btnDist = hz('button', 'pd-dist'); btnDist.type = 'button';
-  barra.append(btnLista, btnDist); document.body.append(barra);
+  const btnCat = hz('button', 'pd-dist pd-cat', '📄 Catálogo PDF'); btnCat.type = 'button'; btnCat.title = 'Catálogo de equivalencias: tu goma o madera de otra marca y su Loki';
+  btnCat.addEventListener('click', () => verCatalogo(btnCat));
+  barra.append(btnLista, btnDist, btnCat); document.body.append(barra);
   function pintarBoton() {
     const n = lista.reduce((a, x) => a + x.n, 0);
     btnLista.textContent = `${esDist() ? '📋 Orden de compra' : '🧾 Cotización'}${n ? ' (' + n + ')' : ''}`;
@@ -3197,7 +3210,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
       if (sd.banner) {
         const sl = el('article', 'cl-slide banner'); sl.setAttribute('aria-roledescription', 'diapositiva'); sl.setAttribute('aria-label', `${i + 1} de ${SLIDES.length}: ${sd.titulo}`);
         const b = boton('cl-ban', null, () => (sd.guia ? abrirGuia(sd.guia) : irSeccion(sd.ir))); b.setAttribute('aria-label', sd.titulo + ' (ver ' + sd.ir + ')');
-        const im = el('img'); im.src = sd.banner; im.alt = sd.titulo; if (i) im.loading = 'lazy'; b.append(im); sl.append(b); pistaS.append(sl); return;
+        const im = el('img'); im.src = sd.banner; im.alt = sd.titulo; if (i) im.loading = 'lazy'; b.append(im); sl.append(b); if (/^clasica\/ban-guia-(gomas|maderas)/.test(sd.banner)) { const c = boton('cl-ban-cat', '📄 Descarga el catálogo de equivalencias · PDF gratis', () => verCatalogo()); sl.append(c); } pistaS.append(sl); return;
       }
       const p = sd.id ? porId(sd.id) : null;
       const sl = el('article', 'cl-slide t-' + sd.tono); sl.setAttribute('aria-roledescription', 'diapositiva'); sl.setAttribute('aria-label', `${i + 1} de ${SLIDES.length}: ${sd.titulo}`);
@@ -3341,6 +3354,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     bMenu.addEventListener('click', () => abrirPanel('m-menu', bMenu, (el) => {
       const sec = (titulo) => { const s = document.createElement('div'); s.className = 'm-sec'; const h = document.createElement('h3'); h.textContent = titulo; const ul = document.createElement('div'); ul.className = 'chips'; s.append(h, ul); el.append(s); return ul; };
       const chip = (ul, texto, fn) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = texto; x.onclick = fn; ul.append(x); return x; };
+      const catPdf = sec('¿Juegas con otra marca?'); chip(catPdf, '📄 Descargar catálogo de equivalencias (PDF)', () => verCatalogo(bMenu)).classList.add('chip-cat');
       const cats = sec('Categorías');
       CATEGORIAS.forEach((c) => chip(cats, c.n + (c.items.length ? '' : ' · pronto'), () => { if (!c.items.length) return; abierto = null; irCategoria(c.id, bMenu); }));
       const ayuda = sec('Te ayudamos a elegir');
@@ -3348,7 +3362,6 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
       chip(ayuda, 'Encuentra tu raqueta', () => { abierto = null; abrirGuia('nivel', dEncuentra); });
       chip(ayuda, 'Comparar', () => { cerrarPanel(); const b = document.getElementById('compBtn'); if (b) b.click(); });
       chip(ayuda, 'Ayúdame a elegir', () => { abierto = null; abrirPanel('ayuda', bMenu, pintarAyuda); });
-      chip(ayuda, '📄 Catálogo de equivalencias (PDF)', () => { abierto = null; abrirPanel('catalogo', bMenu, (el) => el.append(cajaCatalogo())); });
       const cuenta = sec('Mi cuenta');
       const pdDist = document.querySelector('.pd-dist');
       chip(cuenta, pdDist ? pdDist.textContent : 'Soy distribuidor', () => { cerrarPanel(); if (pdDist) pdDist.click(); });
@@ -3383,7 +3396,9 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
       g1.onclick = () => abrirPanel('buscar', bLupa, pintarBusqueda(''));
       const g2 = document.createElement('button'); g2.type = 'button'; g2.innerHTML = 'Encuentra tu raqueta<small>Por nivel, estilo y combinaciones</small>';
       g2.onclick = () => abrirGuia('nivel', dEncuentra);
-      guias.append(g1, g2);
+      const g3 = document.createElement('button'); g3.type = 'button'; g3.className = 'g-cat'; g3.innerHTML = '📄 ¿Juegas con Butterfly, Donic o Yasaka?<small>Mira tu Loki en el catálogo de equivalencias · PDF gratis</small>';
+      g3.onclick = () => verCatalogo();
+      guias.append(g1, g2, g3);
       const primero = clasica.querySelector('.cl-sec:not(.m-oculto)') || clasica.firstChild;
       clasica.insertBefore(box, clasica.firstChild); primero.parentNode.insertBefore(guias, primero);
       // 4 por categoría (disponibles primero) y «Ver las N»
