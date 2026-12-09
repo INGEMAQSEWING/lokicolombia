@@ -879,6 +879,10 @@
   .cl-eq { font: 600 .74rem/1.2 Barlow, sans-serif; color: #6b6f78; text-align: right; }
   body.oscuro .cl-eq { color: #a9adb6; }
   .pd-pista { max-width: 340px; } .pd-pista .pd-eq { font-style: normal; color: #ffc25e; font-weight: 600; }
+  .cat-pdf { margin-top: 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,194,94,.45); background: rgba(255,194,94,.08); display: grid; gap: 6px; }
+  .cat-pdf span { font-size: .85rem; opacity: .85; line-height: 1.35; } .cat-pdf-b { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .cat-pdf-b a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; background: #d71920; color: #fff; font-weight: 700; font-size: .85rem; text-decoration: none; }
+  .cat-pdf-b a + a { background: transparent; color: inherit; border: 1px solid currentColor; }
 </style>
 
 <canvas id="tienda" aria-label="Tienda de tenis de mesa en 3D a escala real, con estantes de gomas, maderas, raquetas y pegantes"></canvas>
@@ -920,7 +924,7 @@
   <button type="button" class="ayuda-btn" id="ayudaBtn" aria-expanded="false">Ayúdame a elegir</button>
 </div>
 <div class="aviso-vista cristal" id="avisoVista" role="status" hidden>La vista clásica (tienda normal con fotos y cuadrícula) está en construcción. Muy pronto podrás elegirla aquí.</div>
-<span class="version">Web 1.24 · equivalencias a la vista</span>
+<span class="version">Web 1.25 · catálogo PDF</span>
 <div class="cargando" id="cargando">Abriendo la tienda…</div>
 <main id="clasica" aria-label="Vista clásica de la tienda"></main>
 <dialog id="clDetalle" aria-label="Ficha del producto"></dialog>
@@ -986,7 +990,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   const PRODUCTOS = [...GOMAS, ...MADERAS, ...RAQUETAS, ...PEGANTES, ...CATALOGO].filter((p) => p.id !== 'goma-rxton9-ljk');
 
   // 1.18: precios SOLO para distribuidores (cifrados). Público: listado + cotizar.
-  const PRIV = {"n": 250000, "d": [{"s": "gvBL2rgmBeRTzowl+VEWlg==", "i": "dN2NiAa1wcM1u4dW", "c": "3rZyk0Zkl4J4qB/7Z2vqoksu25WGJ90E92GEf8QZ8L5QLYr/tbdiMyczmxCjlge5zYxMp+nFs4RC6IFhaKFyG+nsYDBjCT6sdd19E1jW1NTshVYj+g7cI6j5"}], "i": "4H96b/1F1GT0ZUc9", "c": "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"};
+  const PRIV = {"n": 250000, "d": [{"s": "bYkYYMQ6ODKLsWQBvT3qRQ==", "i": "1seznWHVcK6L5d0T", "c": "SjcePwSQ5sKkbO7r7ZPhP2gD0NR9WtklkHjtUJa2FmOZaBs9rzfyUWoWhW2GEoDhLa0Z3BZHoU5wGxNxwqHUaDkNWX6PoitPB0lQ7ugTwnZy841nuSxm5/FN"}], "i": "GQxbImwkESvg9tPt", "c": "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"};
   const RANGO = {"goma-rxton1": 1, "goma-rxton1-pro": 3, "goma-rxton1-train": 1, "goma-rxton3-pink": 3, "goma-rxton3-blue": 3, "goma-kirin-k1": 4, "goma-kirin-lp": 9, "goma-kirin-mp": 9, "goma-kirin-sp": 9, "goma-telson100": 12, "goma-telson-speed": 12, "goma-telson-germany": 12, "goma-rxton9-ljk": 15, "goma-rxton9-player": 16, "goma-rxton3": 5, "goma-rxton3-pro": 6, "goma-rxton5": 5, "goma-rxton5-neo": 9, "goma-rxton5-pro": 9, "goma-rxton7": 12, "goma-rxton9": 13, "goma-kirin-k3": 7, "goma-kirin-k5": 8, "goma-arthur-asia": 12, "goma-arthur-europe": 12, "goma-arthur-diamond": 12, "madera-kirin-k1": 1, "madera-kirin-k1-carbon": 7, "madera-rxton1-carbon": 3, "madera-rxton9-pro": 14, "raqueta-r2star": 11, "pegante-booster": 10, "c-016": 8, "c-037": 14, "c-053": 18, "c-078": 13, "c-r9cn": 17, "c-110": 11, "c-111": 0, "c-112": 2}, RANGO_100K = 12;
   const normCodigo = (c) => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   const deB64 = (t) => Uint8Array.from(atob(t), (ch) => ch.charCodeAt(0));
@@ -1954,6 +1958,14 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
   // Buscador.
   const buscar = document.getElementById('buscar');
+  const CAT_URL = /lokicolombia\.com$|^localhost$|^127\.0\.0\.1$/.test(location.hostname) ? 'catalogo/' : 'https://lokicolombia.com/beta1/catalogo/';
+  function cajaCatalogo() {
+    const d = crear('div', 'cat-pdf'); d.append(crear('strong', null, '📄 Catálogo de equivalencias'), crear('span', null, 'Todas las gomas y maderas Loki con su equivalente en Butterfly, Donic, Yasaka, Victas, Stiga, Tibhar, Joola y Andro.'));
+    const fila = crear('div', 'cat-pdf-b'); const movil = window.innerWidth <= 760;
+    const a = (t, f) => { const x = document.createElement('a'); x.href = CAT_URL + f; x.target = '_blank'; x.rel = 'noopener'; x.setAttribute('download', ''); x.textContent = t; return x; };
+    const ac = a('Descargar para celular', 'catalogo-equivalencias-celular.pdf'), a4 = a('Descargar para imprimir (A4)', 'catalogo-equivalencias-A4.pdf');
+    if (movil) fila.append(ac, a4); else fila.append(a4, ac); d.append(fila); return d;
+  }
   function pintarBusqueda(q) {
     return (el) => {
       const h = document.createElement('h3'); h.textContent = 'Buscar';
@@ -1964,7 +1976,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
       res.slice(0, 12).forEach((p) => ul.append(filaProducto(p)));
       const eqs = q ? buscarEquiv(q) : []; if (q) sub.textContent = `${res.length} producto${res.length === 1 ? '' : 's'} Loki y ${eqs.length} equivalente${eqs.length === 1 ? '' : 's'} de otras marcas para «${q}»`; else sub.textContent = 'Escribe un producto Loki (rxton, kirin…) o el de otra marca con el que juegas hoy (Hurricane 3, Tenergy, Viscaria…) y te muestro su equivalente Loki.';
       el.append(h, sub, ul);
-      if (eqs.length) { el.append(crear('h4', 'eq-h', 'Tu equivalente en Loki')); el.append(listaEquiv(eqs, q)); } if (q && !res.length && !eqs.length) el.append(crear('p', 'vacio', `No encontré «${q}». Prueba con otra palabra o solo con la marca (Butterfly, DHS, Tibhar, Yasaka…).`));
+      if (eqs.length) { el.append(crear('h4', 'eq-h', 'Tu equivalente en Loki')); el.append(listaEquiv(eqs, q)); } if (!q || (!res.length && !eqs.length)) el.append(cajaCatalogo()); if (q && !res.length && !eqs.length) el.append(crear('p', 'vacio', `No encontré «${q}». Prueba con otra palabra o solo con la marca (Butterfly, DHS, Tibhar, Yasaka…).`));
       if (window.innerWidth <= 760) {
         const inp = document.createElement('input'); inp.type = 'search'; inp.value = q; inp.placeholder = 'Escribe tu goma o madera de otra marca…'; inp.setAttribute('aria-label', 'Buscar producto');
         inp.className = 'busca-movil'; Object.assign(inp.style, { width: '100%', minHeight: '44px', borderRadius: '12px', border: '1px solid rgba(255,255,255,.2)', background: 'rgba(255,255,255,.08)', color: 'inherit', padding: '0 12px', margin: '0 0 10px', font: '500 1rem Barlow, sans-serif' });
@@ -3244,6 +3256,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
       boton('link', 'Ayúdame a elegir', () => document.getElementById('ayudaBtn').click()),
       boton('link', 'Encuentra tu raqueta', () => abrirGuia('nivel')),
       boton('link', 'Compara tu equipo', () => document.getElementById('compBtn').click()),
+      (() => { const x = el('a', 'link', 'Catálogo de equivalencias (PDF)'); x.href = CAT_URL + 'catalogo-equivalencias-A4.pdf'; x.target = '_blank'; x.rel = 'noopener'; x.setAttribute('download', ''); return x; })(),
       boton('link', 'Buscar un producto', () => { const d = document.querySelector('[data-dock="buscar"]'); if (window.innerWidth <= 760 && d) d.click(); else document.getElementById('buscar').focus(); }),
       boton('link', 'Volver arriba', () => clasica.scrollTo({ top: 0, behavior: sinMovimiento ? 'auto' : 'smooth' })));
     pin.append(c1, c2, c3); pie.append(pin);
@@ -3335,6 +3348,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
       chip(ayuda, 'Encuentra tu raqueta', () => { abierto = null; abrirGuia('nivel', dEncuentra); });
       chip(ayuda, 'Comparar', () => { cerrarPanel(); const b = document.getElementById('compBtn'); if (b) b.click(); });
       chip(ayuda, 'Ayúdame a elegir', () => { abierto = null; abrirPanel('ayuda', bMenu, pintarAyuda); });
+      chip(ayuda, '📄 Catálogo de equivalencias (PDF)', () => { abierto = null; abrirPanel('catalogo', bMenu, (el) => el.append(cajaCatalogo())); });
       const cuenta = sec('Mi cuenta');
       const pdDist = document.querySelector('.pd-dist');
       chip(cuenta, pdDist ? pdDist.textContent : 'Soy distribuidor', () => { cerrarPanel(); if (pdDist) pdDist.click(); });
